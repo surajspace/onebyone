@@ -101,3 +101,36 @@ Apps like **Time Since**, **Days Since**, **Last Time**, **WhenDidI**, **Tody**,
    - Saved semantic **Places** (*Home, Gym, Office*) with ≥100–150m radius and 2–3 min dwell filter via `GeofencingClient` (never polling GPS).
 5. **Opt-In Google Sheets Mirror:**
    - Local Room DB always works offline; optional Sheets sync mirrors an append-only `Logs` tab (`Timestamp, Date, Item, Type, Value, Unit, Status, Note`) + a `Summary` tab (`Latest Value, Days Since`) so spreadsheet formulas and data ownership stay intact.
+
+---
+
+## 6. Deep Dive: Wheneri (`Wheneri: Task Tracker`)
+
+### What Wheneri Is
+- **Platforms:** iOS & Android (`wheneri.app`). No dedicated web/desktop app.
+- **Core Premise:** A minimalist, low-pressure routine and "time since" tracker built for **recurring-but-irregular tasks** that don't fit rigid calendars or daily streak apps (bedsheets, watering plants, replacing filters, dentist visits, car maintenance, calling family).
+- **Positioning:** Framed around two simple questions — *"When was the last time I did this?"* and *"When should I do it again?"* Explicitly **no-streaks, no-guilt**, local-first, no-account-required, and ad-free. Especially popular with ADHD/neurodivergent users.
+- **Business Model:** Free with unlimited tasks and no ads; **Wheneri Pro** (subscription or lifetime) unlocks extras like per-entry notes, category filter pills, and deeper pattern insights.
+
+### Core Features & Data Model
+- **Event Types:** Irregular recurring routines/chores, open-ended "days since" logging/quitting (no forced schedule), and upcoming countdowns.
+- **Dual-Metric & Adaptive Intervals:** Surfaces both **days since last done** and **days until due again**. Completing late shifts the next due date from the actual completion date (rolling interval), and **adaptive intervals** can adjust cadence based on actual completion history.
+- **Rich Entry History:** 1-tap completion, retroactive/future logging, multiple completions per day, optional **duration** tracking, and per-entry **notes** (Pro), plus average repeat interval and occurrence counts.
+- **Views & Organization:** Dynamic **Today / Overdue / Upcoming** views, custom categories with filter pills, and templates.
+- **Digest-First Reminders:** Configurable **Morning Review**, **Evening Wrap-Up**, and **Weekly Planning** digests alongside per-task due reminders.
+- **Widgets & Privacy:** Interactive home/lock screen widgets (iOS & Android), strictly local-first (no cloud sync, manual export/import only).
+
+### Unique UI/UX Ideas
+- **The "Two-Number" Glanceable Row:** Shows *"days since"* right next to *"days until"* — grounding the user in both reality and gentle intent without streak pressure.
+- **Calendar "Rainbow Rings":** Multi-color ring indicators across calendar days/months to compare patterns across tasks at a glance.
+- **Digest Nudges over Alarm Spam:** Bundling reminders into calm morning/evening/weekly digests reduces notification fatigue.
+
+### Strengths, Limitations & Takeaways for OneByOne
+- **Borrow for OneByOne:**
+  1. **Dual-metric row** (*elapsed time since last done* + *optional next due target*).
+  2. **First-class entry notes & optional duration** (making history genuinely useful: *"changed water filter — brand X"*).
+  3. **Adaptive cadence insights** (*"you actually do this every ~11 days on average"*) + **calm daily/weekly digest notifications**.
+- **Improve Beyond Wheneri:**
+  1. **User-owned Google Drive / Sheets sync** (solving Wheneri's #1 user complaint: no cross-device sync).
+  2. **Support both rolling (completion-relative) AND fixed-calendar schedules** (so bills/appointments and flexible chores live in one app).
+  3. **Keep entry notes & visual history core** rather than paywalled.
