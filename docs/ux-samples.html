@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneByOne — UI &amp; UX Samples</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-2: #f3f4f6;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --phone-bg: #fefefe;
+      --m3-surface: #f3f6fc;
+      --m3-card: #ffffff;
+      --m3-primary: #1a56db;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 28px 80px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 8px;
+    }
+
+    .intro {
+      color: var(--muted);
+      margin: 0 0 32px;
+      max-width: 720px;
+    }
+
+    .sample-section {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sample-header {
+      margin-bottom: 18px;
+    }
+
+    .sample-header h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+    }
+
+    .sample-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Realistic Android phone frame */
+    .phone {
+      width: 340px;
+      background: var(--m3-surface);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 20px 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #334155;
+      background: var(--m3-surface);
+    }
+
+    .phone-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 18px 12px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .phone-body {
+      padding: 0 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .m3-chip {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .m3-chip.active {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .m3-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .m3-card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .m3-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .m3-sub {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #94a3b8;
+      background: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .check-btn.done {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .check-btn.skip {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #475569;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .step-btn:hover { background: #e5e7eb; }
+
+    .bar-track {
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 9px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover { background: #e5e7eb; }
+
+    .explain-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .explain-box h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+    }
+
+    .explain-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .explain-box li { margin-bottom: 6px; }
+
+    /* Sample 2: 5-day strip */
+    .strip-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 13px;
+    }
+
+    .strip-table th, .strip-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .strip-table th:first-child, .strip-table td:first-child {
+      text-align: left;
+    }
+
+    .strip-table th {
+      background: var(--surface);
+      font-size: 11.5px;
+      color: var(--subtle);
+      font-weight: 600;
+    }
+
+    .strip-table tr:last-child td { border-bottom: none; }
+
+    .day-cell {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .day-cell.done { background: var(--green-soft); border-color: #86efac; color: var(--green); }
+    .day-cell.skip { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+
+    /* Sample 3: Press and hold */
+    .sandbox-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .hold-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .hold-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: rgba(29, 78, 216, 0.14);
+      pointer-events: none;
+    }
+
+    .hold-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sample 5: Notification & Widgets */
+    .notif-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .notif-meta {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .notif-actions {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .notif-act {
+      appearance: none;
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .notif-act:hover { text-decoration: underline; }
+
+    .widget-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .widget-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    /* Sample 6: Heatmap */
+    .heatmap {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 5px;
+      margin: 12px 0;
+    }
+
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: #e5e7eb;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .hm-cell[data-level="1"] { background: #bbf7d0; }
+    .hm-cell[data-level="2"] { background: #4ade80; }
+    .hm-cell[data-level="3"] { background: #16a34a; }
+    .hm-cell[data-level="skip"] { background: #cbd5e1; }
+    .hm-cell:hover { border-color: #111827; }
+
+    .log-toast {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    @media (max-width: 820px) {
+      .two-col, .grid-2 { grid-template-columns: 1fr; }
+      .phone { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>UI &amp; UX Pattern Samples</h1>
+    <p class="intro">
+      Interactive prototypes of the strongest personal-tracking patterns from our market survey.
+      Everything below is clickable — try toggling items, adjusting counters, resetting a "Time Since" card, or holding the deliberate-log button to feel which mechanics fit <strong>OneByOne</strong>.
+    </p>
+
+    <!-- 1. UNIFIED HOME SCREEN -->
+    <section class="sample-section">
+      <div class="sample-header">
+        <h2>1. Unified Home Screen ("Today / Now")</h2>
+        <p>Combines Boolean Check-ins, Numeric Counters, and "Time Since" Decay cards in one calm Material 3 list.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="phone">
+          <div class="phone-status">
+            <span>9:41</span>
+            <span>5G · 88%</span>
+          </div>
+          <div class="phone-topbar">
+            <span>OneByOne</span>
+            <span style="font-size:12px;font-weight:500;color:var(--subtle)" id="homeCounter">1 / 4 done</span>
+          </div>
+          <div class="phone-body">
+            <div class="chip-row" id="homeFilters">
+              <button class="m3-chip active" data-filter="all">All</button>
+              <button class="m3-chip" data-filter="daily">Daily</button>
+              <button class="m3-chip" data-filter="timesince">Time Since</button>
+              <button class="m3-chip" data-filter="overdue">Overdue</button>
+            </div>
+            <div id="homeList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </div>
+
+        <div class="explain-box">
+          <h3>Why this screen works</h3>
+          <ul>
+            <li><strong>One home list, 3 tracker types:</strong> Instead of forcing every life task into a daily yes/no checkbox, each card renders the control that matches its data type (checkbox, <code>+1</code> stepper, or <code>Reset</code>).</li>
+            <li><strong>Filter chips keep focus:</strong> Tap <em>Overdue</em> to see only neglected maintenance items, or <em>Daily</em> for today's routine.</li>
+            <li><strong>Try it on the left:</strong> Click the checkbox, bump the water counter to 8/8, or hit <strong>Reset</strong> on <em>Change bedsheets</em> to watch the decay bar refill to fresh green.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INLINE 5-DAY BACKFILL STRIP + STRENGTH SCORE -->
+    <section class="sample-section">
+      <div class="sample-header">
+        <h2>2. Inline 5-Day Backfill Strip &amp; Habit Strength %</h2>
+        <p>Inspired by <strong>Loop Habit Tracker</strong> &amp; <strong>Way of Life</strong>. Click any day cell to cycle: <code>Empty → Done (✓) → Skip (—)</code>.</p>
+      </div>
+
+      <table class="strip-table" id="stripTable"></table>
+      <p style="font-size:12.5px;color:var(--subtle);margin-top:10px;">
+        Notice how marking a day as <strong>Skip (—)</strong> (travel, sick day) preserves your Habit Strength % instead of penalizing you like a harsh binary streak.
+      </p>
+    </section>
+
+    <!-- 3. TIME SINCE / DECAY BAR VS ABSTINENCE -->
+    <section class="sample-section">
+      <div class="sample-header">
+        <h2>3. "Time Since" — Decay Bar vs. Milestone Counter</h2>
+        <p>Inspired by <strong>Time Since</strong>, <strong>Days Since</strong>, <strong>Tody</strong>, and <strong>Sweepy</strong>. Drag the slider to simulate days passing.</p>
+      </div>
+
+      <div class="sandbox-card">
+        <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px;">
+          <span>Simulate elapsed time</span>
+          <span id="simDaysLabel">11 days ago</span>
+        </label>
+        <input type="range" id="simDaysSlider" min="0" max="24" value="11" style="width:100%;margin-bottom:18px;" />
+
+        <div class="grid-2">
+          <!-- Maintenance Decay -->
+          <div class="m3-card">
+            <div class="m3-card-row">
+              <div>
+                <div style="font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.04em;">Maintenance · Every 10 days</div>
+                <div class="m3-title" style="margin-top:2px;">Water indoor plants</div>
+              </div>
+              <button class="reset-btn" id="resetPlantBtn">Done now</button>
+            </div>
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.03em;margin:10px 0 2px;" id="plantHero">11 days</div>
+            <div class="m3-sub" id="plantStatus">Overdue by 1 day</div>
+            <div class="bar-track"><div class="bar-fill" id="plantBar"></div></div>
+            <div class="m3-sub" style="margin-top:10px;" id="plantHistory">History: avg every 9.4 days · last reset 11d ago</div>
+          </div>
+
+          <!-- Abstinence / Positive Growth -->
+          <div class="m3-card">
+            <div class="m3-card-row">
+              <div>
+                <div style="font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:0.04em;">Abstinence / Milestone</div>
+                <div class="m3-title" style="margin-top:2px;">No late-night soda</div>
+              </div>
+              <button class="reset-btn" id="resetSodaBtn">Reset</button>
+            </div>
+            <div style="font-size:28px;font-weight:700;letter-spacing:-0.03em;margin:10px 0 2px;color:var(--green);" id="sodaHero">11 days</div>
+            <div class="m3-sub" id="sodaStatus">Next milestone: 14 days (3 days left)</div>
+            <div class="bar-track"><div class="bar-fill" id="sodaBar" style="background:var(--green);"></div></div>
+            <div class="m3-sub" style="margin-top:10px;">Personal best: 21 days</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DELIBERATE INPUT & ACTIONABLE NOTIFICATIONS -->
+    <section class="sample-section">
+      <div class="sample-header">
+        <h2>4. Zero-Friction Logging: Actionable Notification, Widgets &amp; Press-and-Hold</h2>
+        <p>Log in under 2 seconds — either directly from an Android notification, a home-screen widget, or a deliberate press-and-hold.</p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Actionable notification + widgets -->
+        <div class="sandbox-card">
+          <div style="font-size:12px;font-weight:600;color:var(--subtle);margin-bottom:8px;">ANDROID NOTIFICATION SHADE (NO APP LAUNCH)</div>
+          <div class="notif-card" id="notifDemo">
+            <div class="notif-meta">
+              <span><strong>OneByOne</strong> · Daily Reminders</span>
+              <span>now</span>
+            </div>
+            <div class="m3-title">Evening check-in</div>
+            <div class="m3-sub" style="margin-top:3px;">Read 20 pages — not logged yet today.</div>
+            <div class="notif-actions">
+              <button class="notif-act" onclick="notifAction('Done — saved to Room DB silently')">Done</button>
+              <button class="notif-act" onclick="notifAction('Skipped — Strength % preserved')">Skip</button>
+              <button class="notif-act" onclick="notifAction('Snoozed for 1 hour via WorkManager')">Snooze 1h</button>
+            </div>
+          </div>
+          <div class="log-toast" id="notifToast">Tap any notification action above to see what runs in the background.</div>
+
+          <div style="font-size:12px;font-weight:600;color:var(--subtle);margin:18px 0 6px;">JETPACK GLANCE HOME WIDGETS</div>
+          <div class="widget-grid">
+            <div class="widget-box" style="text-align:center;">
+              <div style="font-size:11px;color:var(--subtle);">Haircut</div>
+              <div style="font-size:24px;font-weight:700;margin:4px 0;">26d</div>
+              <div style="font-size:11px;color:var(--amber);font-weight:600;">Due soon</div>
+            </div>
+            <div class="widget-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:12px;font-weight:600;">Water Intake</div>
+                  <div style="font-size:12px;color:var(--subtle);" id="widgetWaterText">5 / 8 glasses</div>
+                </div>
+                <button class="step-btn" onclick="bumpWidgetWater()">+1</button>
+              </div>
+              <div class="bar-track"><div class="bar-fill" id="widgetWaterBar" style="width:62.5%;background:var(--accent);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Press and hold -->
+        <div class="sandbox-card">
+          <div style="font-size:12px;font-weight:600;color:var(--subtle);margin-bottom:8px;">PRESS-AND-HOLD MECHANIC (ATOMS / STREAKS)</div>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 14px;">
+            Prevents accidental taps while scrolling and adds a tactile sense of completion (paired with Android haptics on a real phone).
+          </p>
+          <button class="hold-btn" id="holdBtn">
+            <div class="hold-fill" id="holdFill"></div>
+            <span class="hold-label" id="holdLabel">Press and hold (0.6s) to log "Morning Workout"</span>
+          </button>
+          <div class="log-toast" id="holdStatus">Hold the button above without releasing early.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ITEM DETAIL: HEATMAP + PLAIN-LANGUAGE INSIGHT -->
+    <section class="sample-section">
+      <div class="sample-header">
+        <h2>5. Item Detail: Contribution Heatmap &amp; Plain-Language Insights</h2>
+        <p>Inspired by <strong>HabitKit</strong> &amp; <strong>Exist.io</strong>. Click any square to inspect that day's log and note.</p>
+      </div>
+
+      <div class="sandbox-card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+          <div>
+            <div style="font-size:16px;font-weight:600;">Morning Workout</div>
+            <div style="font-size:12.5px;color:var(--muted);">Last 12 weeks · Habit Strength: <strong>84%</strong> · Average: <strong>4.3× / week</strong></div>
+          </div>
+          <div style="font-size:12px;color:var(--subtle);">Insight: 90% on weekdays vs 55% on weekends</div>
+        </div>
+
+        <div class="heatmap" id="heatmapGrid"></div>
+        <div class="log-toast" id="heatmapToast">Click any tile above to view the entry recorded for that day.</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- SAMPLE 1: UNIFIED HOME SCREEN ---
+    let homeFilter = "all";
+    const homeItems = [
+      { id: 1, type: "boolean", title: "Morning workout", sub: "Daily · Strength 84%", done: true, group: "daily" },
+      { id: 2, type: "counter", title: "Drink water", value: 5, target: 8, unit: "glasses", group: "daily" },
+      { id: 3, type: "timesince", title: "Change bedsheets", daysAgo: 16, targetDays: 14, group: "timesince" },
+      { id: 4, type: "timesince", title: "Call parents", daysAgo: 4, targetDays: 7, group: "timesince" }
+    ];
+
+    function renderHome() {
+      const list = document.getElementById("homeList");
+      const filtered = homeItems.filter(it => {
+        if (homeFilter === "all") return true;
+        if (homeFilter === "daily") return it.group === "daily";
+        if (homeFilter === "timesince") return it.type === "timesince";
+        if (homeFilter === "overdue") return it.type === "timesince" && it.daysAgo >= it.targetDays;
+        return true;
+      });
+
+      const completed = homeItems.filter(it =>
+        (it.type === "boolean" && it.done) ||
+        (it.type === "counter" && it.value >= it.target) ||
+        (it.type === "timesince" && it.daysAgo === 0)
+      ).length;
+      document.getElementById("homeCounter").textContent = `${completed} / ${homeItems.length} done`;
+
+      list.innerHTML = filtered.map(it => {
+        if (it.type === "boolean") {
+          return `
+            <div class="m3-card">
+              <div class="m3-card-row">
+                <div>
+                  <div class="m3-title" style="${it.done ? "text-decoration:line-through;color:var(--subtle)" : ""}">${it.title}</div>
+                  <div class="m3-sub">${it.sub}</div>
+                </div>
+                <button class="check-btn ${it.done ? "done" : ""}" onclick="toggleHomeBool(${it.id})">${it.done ? "✓" : ""}</button>
+              </div>
+            </div>`;
+        }
+        if (it.type === "counter") {
+          const pct = Math.min(100, Math.round((it.value / it.target) * 100));
+          return `
+            <div class="m3-card">
+              <div class="m3-card-row">
+                <div>
+                  <div class="m3-title">${it.title}</div>
+                  <div class="m3-sub">${it.value} / ${it.target} ${it.unit}</div>
+                </div>
+                <div class="stepper">
+                  <button class="step-btn" onclick="stepHomeCounter(${it.id}, -1)">−</button>
+                  <button class="step-btn" onclick="stepHomeCounter(${it.id}, 1)">+</button>
+                </div>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${pct >= 100 ? "var(--green)" : "var(--accent)"}"></div></div>
+            </div>`;
+        }
+        // timesince
+        const ratio = it.daysAgo / it.targetDays;
+        const freshness = Math.max(6, Math.round((1 - Math.min(1, ratio)) * 100));
+        const color = ratio >= 1 ? "var(--red)" : ratio >= 0.7 ? "var(--amber)" : "var(--green)";
+        const label = it.daysAgo === 0 ? "Just now · Fresh" : `${it.daysAgo}d ago · target every ${it.targetDays}d`;
+        return `
+          <div class="m3-card">
+            <div class="m3-card-row">
+              <div>
+                <div class="m3-title">${it.title}</div>
+                <div class="m3-sub" style="color:${ratio >= 1 ? "var(--red)" : "var(--subtle)"}">${label}</div>
+              </div>
+              <button class="reset-btn" onclick="resetHomeTimeSince(${it.id})">Reset</button>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${it.daysAgo === 0 ? 100 : freshness}%;background:${color}"></div></div>
+          </div>`;
+      }).join("");
+    }
+
+    function toggleHomeBool(id) {
+      const it = homeItems.find(x => x.id === id);
+      it.done = !it.done;
+      renderHome();
+    }
+
+    function stepHomeCounter(id, delta) {
+      const it = homeItems.find(x => x.id === id);
+      it.value = Math.max(0, it.value + delta);
+      renderHome();
+    }
+
+    function resetHomeTimeSince(id) {
+      const it = homeItems.find(x => x.id === id);
+      it.daysAgo = 0;
+      renderHome();
+    }
+
+    document.querySelectorAll("#homeFilters .m3-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#homeFilters .m3-chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        homeFilter = btn.dataset.filter;
+        renderHome();
+      });
+    });
+
+    // --- SAMPLE 2: 5-DAY STRIP ---
+    const stripRows = [
+      { name: "Meditate 10m", days: ["done", "done", "skip", "done", "empty"] },
+      { name: "Read 20 pages", days: ["done", "empty", "done", "done", "done"] },
+      { name: "No caffeine after 2pm", days: ["done", "done", "done", "empty", "done"] }
+    ];
+
+    function calcStrength(days) {
+      const active = days.filter(d => d !== "skip");
+      if (!active.length) return 100;
+      let score = 60;
+      active.forEach(d => {
+        score = d === "done" ? score + (100 - score) * 0.25 : score * 0.86;
+      });
+      return Math.round(score);
+    }
+
+    function renderStrip() {
+      const table = document.getElementById("stripTable");
+      const header = `<thead><tr><th>Item</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Today</th><th>Strength</th></tr></thead>`;
+      const body = stripRows.map((r, ri) => {
+        const cells = r.days.map((st, di) => {
+          const sym = st === "done" ? "✓" : st === "skip" ? "—" : "";
+          return `<td><button class="day-cell ${st}" onclick="cycleStrip(${ri}, ${di})">${sym}</button></td>`;
+        }).join("");
+        return `<tr><td><strong>${r.name}</strong></td>${cells}<td><strong>${calcStrength(r.days)}%</strong></td></tr>`;
+      }).join("");
+      table.innerHTML = header + `<tbody>${body}</tbody>`;
+    }
+
+    function cycleStrip(ri, di) {
+      const order = ["empty", "done", "skip"];
+      const cur = stripRows[ri].days[di];
+      stripRows[ri].days[di] = order[(order.indexOf(cur) + 1) % order.length];
+      renderStrip();
+    }
+
+    // --- SAMPLE 3: TIME SINCE SLIDER ---
+    let plantDays = 11;
+    let sodaDays = 11;
+    const plantTarget = 10;
+
+    function renderTimeSince() {
+      document.getElementById("simDaysLabel").textContent = plantDays === 0 ? "Just now" : `${plantDays} days ago`;
+
+      // Plant decay
+      const ratio = plantDays / plantTarget;
+      const freshness = Math.max(5, Math.round((1 - Math.min(1, ratio)) * 100));
+      const color = ratio >= 1 ? "var(--red)" : ratio >= 0.7 ? "var(--amber)" : "var(--green)";
+      document.getElementById("plantHero").textContent = plantDays === 0 ? "Just now" : `${plantDays} days`;
+      document.getElementById("plantStatus").textContent =
+        plantDays === 0 ? "Fresh · Next due in 10 days" :
+        plantDays < plantTarget ? `Fresh · Due in ${plantTarget - plantDays} days` :
+        plantDays === plantTarget ? "Due today" :
+        `Overdue by ${plantDays - plantTarget} days`;
+      document.getElementById("plantStatus").style.color = ratio >= 1 ? "var(--red)" : "var(--subtle)";
+      const plantBar = document.getElementById("plantBar");
+      plantBar.style.width = `${plantDays === 0 ? 100 : freshness}%`;
+      plantBar.style.background = color;
+
+      // Soda abstinence
+      const nextMilestone = sodaDays < 7 ? 7 : sodaDays < 14 ? 14 : 30;
+      document.getElementById("sodaHero").textContent = sodaDays === 0 ? "Day 0" : `${sodaDays} days`;
+      document.getElementById("sodaStatus").textContent = `Next milestone: ${nextMilestone} days (${nextMilestone - sodaDays} days left)`;
+      document.getElementById("sodaBar").style.width = `${Math.min(100, Math.round((sodaDays / nextMilestone) * 100))}%`;
+    }
+
+    document.getElementById("simDaysSlider").addEventListener("input", (e) => {
+      plantDays = Number(e.target.value);
+      sodaDays = Number(e.target.value);
+      renderTimeSince();
+    });
+
+    document.getElementById("resetPlantBtn").addEventListener("click", () => {
+      const prev = plantDays;
+      plantDays = 0;
+      document.getElementById("simDaysSlider").value = 0;
+      document.getElementById("plantHistory").textContent = `Logged ${prev}d interval · Bar refilled to 100%`;
+      renderTimeSince();
+    });
+
+    document.getElementById("resetSodaBtn").addEventListener("click", () => {
+      sodaDays = 0;
+      renderTimeSince();
+    });
+
+    // --- SAMPLE 4: NOTIFICATIONS, WIDGET, PRESS-AND-HOLD ---
+    function notifAction(msg) {
+      document.getElementById("notifToast").textContent = msg;
+    }
+
+    let widgetWater = 5;
+    function bumpWidgetWater() {
+      widgetWater = widgetWater >= 8 ? 0 : widgetWater + 1;
+      document.getElementById("widgetWaterText").textContent = `${widgetWater} / 8 glasses`;
+      document.getElementById("widgetWaterBar").style.width = `${Math.round((widgetWater / 8) * 100)}%`;
+    }
+
+    let holdTimer = null;
+    let holdStart = 0;
+    const holdDuration = 600;
+    const holdBtn = document.getElementById("holdBtn");
+    const holdFill = document.getElementById("holdFill");
+    const holdLabel = document.getElementById("holdLabel");
+    const holdStatus = document.getElementById("holdStatus");
+
+    function startHold() {
+      holdStart = performance.now();
+      holdStatus.textContent = "Keep holding...";
+      function tick(now) {
+        const pct = Math.min(100, ((now - holdStart) / holdDuration) * 100);
+        holdFill.style.width = `${pct}%`;
+        if (pct >= 100) {
+          holdLabel.textContent = "✓ Logged Morning Workout";
+          holdStatus.textContent = "Completed! (On Android, this fires a crisp haptic tick and writes to Room.)";
+          holdTimer = null;
+          setTimeout(() => {
+            holdFill.style.width = "0%";
+            holdLabel.textContent = 'Press and hold (0.6s) to log "Morning Workout"';
+          }, 1600);
+          return;
+        }
+        holdTimer = requestAnimationFrame(tick);
+      }
+      holdTimer = requestAnimationFrame(tick);
+    }
+
+    function cancelHold() {
+      if (holdTimer) {
+        cancelAnimationFrame(holdTimer);
+        holdTimer = null;
+        holdFill.style.width = "0%";
+        holdStatus.textContent = "Released early — accidental tap prevented.";
+      }
+    }
+
+    holdBtn.addEventListener("pointerdown", startHold);
+    holdBtn.addEventListener("pointerup", cancelHold);
+    holdBtn.addEventListener("pointerleave", cancelHold);
+
+    // --- SAMPLE 5: HEATMAP ---
+    const sampleLevels = [
+      3,2,3,0,2,3,1, 2,3,3,2,0,1,3, 3,3,2,2,"skip",2,3, 0,2,3,3,2,1,3,
+      3,2,0,3,3,2,2, 1,3,3,2,3,0,2, 3,3,2,1,2,3,3, 2,0,3,3,2,3,1,
+      3,3,2,3,0,2,3, 2,3,3,3,2,1,3, 3,2,3,3,"skip",2,3, 3,3,2,3,3,2,3
+    ];
+    const sampleNotes = {
+      3: "45m run + stretching",
+      2: "30m strength session",
+      1: "Quick 15m mobility",
+      0: "Rest / not logged",
+      skip: "Skipped — traveling"
+    };
+
+    const hmGrid = document.getElementById("heatmapGrid");
+    sampleLevels.slice(0, 48).forEach((lvl, idx) => {
+      const cell = document.createElement("div");
+      cell.className = "hm-cell";
+      cell.dataset.level = String(lvl);
+      const daysAgo = 47 - idx;
+      cell.addEventListener("click", () => {
+        const when = daysAgo === 0 ? "Today" : `${daysAgo} days ago`;
+        document.getElementById("heatmapToast").textContent = `${when}: ${sampleNotes[lvl]}`;
+      });
+      hmGrid.appendChild(cell);
+    });
+
+    renderHome();
+    renderStrip();
+    renderTimeSince();
+  </script>
+</body>
+</html>

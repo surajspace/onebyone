@@ -112,14 +112,18 @@
     }
 
     .view.iframe-view.active {
-      display: flex;
+      display: block;
+      position: relative;
       overflow: hidden;
     }
 
     .view.iframe-view iframe {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: none;
+      display: block;
     }
 
     article {
@@ -321,6 +325,54 @@
       color: var(--subtle);
       font-weight: 500;
     }
+
+    /* UX Samples (inlined — no iframe needed) */
+    .ux-page { max-width: 960px; margin: 0 auto; padding: 36px 28px 80px; }
+    .ux-section { padding: 28px 0; border-top: 1px solid var(--border); }
+    .ux-section h2 { margin: 0 0 4px; padding: 0; border: none; font-size: 18px; }
+    .ux-two-col { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; margin-top: 16px; }
+    .ux-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: start; }
+    .ux-phone { width: 340px; background: #f3f6fc; border: 1.5px solid #cbd5e1; border-radius: 28px; overflow: hidden; box-shadow: 0 8px 24px rgba(15,23,42,0.06); }
+    .ux-phone-status { display: flex; justify-content: space-between; padding: 10px 20px 6px; font-size: 11px; font-weight: 600; color: #334155; }
+    .ux-phone-topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px 12px; font-size: 18px; font-weight: 700; }
+    .ux-phone-body { padding: 0 14px 18px; display: flex; flex-direction: column; gap: 10px; }
+    .ux-chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ux-chip { appearance: none; border: 1px solid var(--border-strong); background: #fff; color: var(--muted); font-size: 12px; font-weight: 500; padding: 4px 11px; border-radius: 8px; cursor: pointer; }
+    .ux-chip.active { background: #dbeafe; border-color: #93c5fd; color: #1e3a8a; font-weight: 600; }
+    .ux-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; }
+    .ux-card-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .ux-title { font-size: 14px; font-weight: 600; color: var(--text); }
+    .ux-sub { font-size: 12px; color: var(--subtle); margin-top: 2px; }
+    .ux-check { width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+    .ux-check.done { background: #15803d; border-color: #15803d; color: #fff; }
+    .ux-stepper { display: inline-flex; align-items: center; gap: 6px; }
+    .ux-step-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); font-weight: 600; cursor: pointer; color: var(--text); }
+    .ux-bar-track { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 9px; }
+    .ux-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease, background-color 0.25s ease; }
+    .ux-reset-btn { appearance: none; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+    .ux-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+    .ux-box h3 { margin: 0 0 8px; font-size: 14.5px; }
+    .ux-box ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+    .ux-box li { margin-bottom: 6px; }
+    .ux-day-cell { width: 30px; height: 30px; border-radius: 7px; border: 1.5px solid #cbd5e1; background: #fff; cursor: pointer; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; }
+    .ux-day-cell.done { background: #dcfce7; border-color: #86efac; color: #15803d; }
+    .ux-day-cell.skip { background: #f1f5f9; border-color: #cbd5e1; color: #64748b; }
+    .ux-hold-btn { position: relative; overflow: hidden; width: 100%; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border-strong); background: #fff; font-size: 14px; font-weight: 600; color: var(--text); cursor: pointer; user-select: none; }
+    .ux-hold-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: rgba(29,78,216,0.14); pointer-events: none; }
+    .ux-notif { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 14px rgba(15,23,42,0.06); }
+    .ux-notif-actions { display: flex; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .ux-notif-act { appearance: none; background: none; border: none; padding: 0; color: var(--accent); font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .ux-widget-grid { display: grid; grid-template-columns: 140px 1fr; gap: 12px; margin-top: 14px; }
+    .ux-widget { background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 14px; }
+    .ux-heatmap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 12px 0; }
+    .ux-hm-cell { aspect-ratio: 1; border-radius: 4px; background: #e5e7eb; cursor: pointer; border: 1px solid transparent; }
+    .ux-hm-cell[data-level="1"] { background: #bbf7d0; }
+    .ux-hm-cell[data-level="2"] { background: #4ade80; }
+    .ux-hm-cell[data-level="3"] { background: #16a34a; }
+    .ux-hm-cell[data-level="skip"] { background: #cbd5e1; }
+    .ux-hm-cell:hover { border-color: #111827; }
+    .ux-toast { margin-top: 10px; font-size: 12.5px; color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; }
+    @media (max-width: 820px) { .ux-two-col, .ux-grid-2 { grid-template-columns: 1fr; } .ux-phone { width: 100%; } }
   </style>
 </head>
 <body>
@@ -331,7 +383,9 @@
       </div>
       <nav>
         <button class="nav-btn active" data-view="architecture">Architecture</button>
+        <button class="nav-btn" data-view="libraries">Libraries</button>
         <button class="nav-btn" data-view="datamodel">Data Model</button>
+        <button class="nav-btn" data-view="uxsamples">UX Samples</button>
         <button class="nav-btn" data-view="files">Files</button>
         <button class="nav-btn" data-view="roadmap">Roadmap</button>
       </nav>
@@ -354,6 +408,7 @@
 
           <p>
             <button class="link-btn" onclick="switchView('datamodel')">Open Data Model Explorer →</button>
+            <button class="link-btn" style="margin-left:8px" onclick="switchView('libraries')">Read Library Guide →</button>
           </p>
 
           <h2>Layers</h2>
@@ -376,6 +431,10 @@ MainScreenViewModel  ──▶  TrackableRepository  ──▶  TrackableDao (Ro
    └──────────────  StateFlow&lt;MainScreenUiState&gt;  ◀────────┘  reactive Flow</div>
 
           <h2>Toolchain &amp; Dependencies</h2>
+          <p>
+            Quick summary below. For a deeper explanation of <em>why</em> each library is needed on Android and what breaks without it, see the
+            <a href="#" onclick="switchView('libraries'); return false;" style="color:var(--accent);text-decoration:none;font-weight:500;">Libraries guide</a>.
+          </p>
           <table>
             <thead>
               <tr>
@@ -433,9 +492,295 @@ MainScreenViewModel  ──▶  TrackableRepository  ──▶  TrackableDao (Ro
         </article>
       </section>
 
+      <!-- LIBRARIES GUIDE -->
+      <section class="view" id="view-libraries">
+        <article>
+          <h1>Libraries &amp; Why We Use Them</h1>
+          <p>
+            Android development has a few platform realities that don't exist on the web — strict main-thread rules,
+            aggressive battery/background limits, and Activity recreation on screen rotation. Every library in
+            <code>gradle/libs.versions.toml</code> exists to solve one of those concrete problems.
+          </p>
+
+          <h2>1. Build &amp; Compilation</h2>
+
+          <h3>Gradle (<code>9.6.0</code>) &amp; Android Gradle Plugin (<code>9.5.3</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Unlike a web app that bundles JS/CSS, building an Android app means compiling Kotlin to JVM bytecode,
+            converting that bytecode to Android's Dalvik/ART format (<code>.dex</code>), merging XML manifests and resources, running compile-time code generators,
+            and signing the final APK/AAB package. Gradle is the build orchestrator, and AGP adds all the Android-specific tasks.
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> Configured with Kotlin DSL (<code>build.gradle.kts</code>), Gradle Build &amp; Configuration Cache for fast incremental builds,
+            and a centralized <code>gradle/libs.versions.toml</code> version catalog (your rough equivalent of <code>package.json</code>).
+          </p>
+
+          <h3>Kotlin (<code>2.5.0</code>) &amp; KSP2 (<code>2.3.16</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Kotlin is Android's first-class language — it eliminates null-pointer crashes at compile time and has built-in
+            coroutines for async work. <strong>KSP (Kotlin Symbol Processing)</strong> is a compile-time code-generation plugin (the modern, faster replacement for <code>kapt</code>).
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> KSP inspects our Room annotations (<code>@Entity</code>, <code>@Dao</code>, <code>@Database</code>) at compile time,
+            generates the actual SQLite boilerplate for us, and validates every SQL query before the app even runs.
+          </p>
+
+          <h2>2. UI, Layout &amp; Navigation</h2>
+
+          <h3>Jetpack Compose BOM (<code>2026.12.00</code>) &amp; Material 3</h3>
+          <p>
+            <strong>Why it's needed:</strong> Historically, Android UIs were built with mutable XML view trees, <code>findViewById</code>, and verbose
+            <code>RecyclerView</code> adapters. Jetpack Compose replaces all of that with React-style declarative functions (<code>@Composable</code>)
+            that re-render automatically when state changes.
+          </p>
+          <p>
+            <strong>What the BOM does:</strong> Compose is split into several artifacts (<code>ui</code>, <code>material3</code>, <code>tooling</code>, <code>material-icons-extended</code>).
+            Importing the <strong>Bill of Materials (BOM)</strong> pins all of them to tested, mutually compatible versions so you only update one version string.
+            <strong>Material 3</strong> gives us native Android components (<code>Scaffold</code>, <code>Checkbox</code>, <code>Snackbar</code>, theming) out of the box.
+          </p>
+
+          <h3>AndroidX Activity Compose (<code>1.13.1</code>) &amp; Core KTX (<code>1.20.0</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Every Android app still boots into an OS-managed window called an <code>Activity</code>.
+            <code>activity-compose</code> bridges that OS entry point into Compose (<code>setContent</code>, <code>enableEdgeToEdge()</code>, and
+            <code>rememberLauncherForActivityResult</code> for requesting runtime permissions like <code>POST_NOTIFICATIONS</code>).
+            <code>core-ktx</code> provides Kotlin-friendly wrappers around core Android OS APIs — notably <code>NotificationCompat</code> and <code>ContextCompat</code>.
+          </p>
+
+          <h3>Navigation 3 (<code>1.2.2</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Mobile navigation has to coordinate with the system back button/gesture, deep links, and ViewModel lifecycles
+            (keeping a screen's state alive while it's on the backstack and disposing of it when popped).
+            Navigation 3 gives us a clean, type-safe backstack (<code>Navigation.kt</code>) that lives directly in Compose state.
+          </p>
+
+          <h2>3. State, Lifecycle &amp; Async</h2>
+
+          <h3>AndroidX Lifecycle (<code>2.11.1</code>) — ViewModel &amp; Runtime Compose</h3>
+          <p>
+            <strong>Why it's needed (biggest difference from web):</strong> On Android, rotating the phone, switching dark mode, or resizing a window
+            destroys and recreates your <code>Activity</code> from scratch. If state lived inside the UI, every rotation would wipe your screen or cancel in-flight database writes.
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> <code>MainScreenViewModel</code> survives configuration changes and holds a <code>StateFlow&lt;MainScreenUiState&gt;</code>.
+            On the UI side, <code>collectAsStateWithLifecycle()</code> automatically pauses collecting updates when the app is backgrounded so we don't waste CPU or battery rendering an invisible screen.
+          </p>
+
+          <h3>Kotlinx Coroutines (<code>1.11.0</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Android strictly forbids doing disk I/O (SQLite) or network calls on the Main (UI) thread — doing so freezes the frame rate or crashes the app.
+            Coroutines give structured <code>async/await</code>-style concurrency (<code>suspend fun</code>, <code>viewModelScope</code>) and <code>Flow</code> streams
+            that automatically cancel when a screen or worker shuts down, preventing memory leaks.
+          </p>
+
+          <h2>4. Local Persistence (On-Device Backend)</h2>
+
+          <h3>Room (<code>2.8.5</code>) — SQLite ORM</h3>
+          <p>
+            <strong>Why it's needed:</strong> Android ships with SQLite built into the OS, but raw <code>SQLiteOpenHelper</code> and <code>Cursor</code> APIs are tedious and only catch SQL typos at runtime.
+            Room is Google's official thin abstraction over SQLite (closest web equivalent: Prisma or Drizzle over local SQLite).
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> Room powers <code>onebyone.db</code>, checks every SQL query in <code>TrackableDao</code> at compile time, emits reactive <code>Flow</code> updates
+            whenever rows change, and exports schema snapshots to <code>app/schemas/1.json</code> so we can safely migrate the database as we add features.
+          </p>
+
+          <h3>Jetpack DataStore (<code>1.3.0</code>) — Typed Preferences</h3>
+          <p>
+            <strong>Why it's needed:</strong> Replaces Android's legacy <code>SharedPreferences</code>, which performed synchronous disk reads on the UI thread and lacked error handling.
+            DataStore is asynchronous (coroutine/Flow-based) and safe to call from anywhere.
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> Used in <code>UserPreferencesStore</code> for small key-value metadata like <code>last_background_run_epoch_ms</code> (and later, sync settings or Google Sheet IDs)
+            that don't belong in a relational SQLite table.
+          </p>
+
+          <h2>5. Background Work &amp; Alerts</h2>
+
+          <h3>WorkManager (<code>2.12.0</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> On Android, you cannot keep a background thread or timer running indefinitely — the OS aggressively kills idle apps and enters
+            <strong>Doze mode</strong> to protect battery life. WorkManager is Android's official API for <em>guaranteed, battery-efficient background work</em>.
+          </p>
+          <p>
+            <strong>In OneByOne:</strong> <code>BackgroundWorkScheduler</code> schedules <code>SyncPlaceholderWorker</code> every 6 hours with a <code>RequiresBatteryNotLow</code> constraint.
+            The OS persists the schedule across app kills and device reboots, and will later run our incremental Google Drive / Sheets sync reliably without draining battery.
+          </p>
+
+          <h2>6. Testing</h2>
+
+          <h3>JUnit 4 (<code>4.13.2</code>) &amp; <code>kotlinx-coroutines-test</code> (<code>1.11.0</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Runs fast unit tests directly on your PC's JVM (no emulator required).
+            <code>kotlinx-coroutines-test</code> gives us a controllable test dispatcher so we can test <code>ViewModel</code> + <code>StateFlow</code> logic deterministically in milliseconds.
+          </p>
+
+          <h3>Compose UI Test &amp; AndroidX Test (<code>1.7.0</code> / Espresso <code>3.7.0</code>)</h3>
+          <p>
+            <strong>Why it's needed:</strong> Runs instrumented tests on an emulator or physical phone to render actual Composables (<code>MainScreenTest</code>),
+            simulate taps/text input, and assert on what the user actually sees on screen.
+          </p>
+        </article>
+      </section>
+
       <!-- DATA MODEL EXPLORER (EMBEDDED) -->
       <section class="view iframe-view" id="view-datamodel">
-        <iframe src="./data-model-explorer.html" title="OneByOne Data Model Explorer"></iframe>
+        <iframe data-src="./data-model-explorer.html" title="OneByOne Data Model Explorer"></iframe>
+      </section>
+
+      <!-- UX SAMPLES (INLINED DIRECTLY) -->
+      <section class="view" id="view-uxsamples">
+        <div class="ux-page">
+          <h1>UI &amp; UX Pattern Samples</h1>
+          <p style="max-width:720px;margin-bottom:28px;">
+            Interactive prototypes of the strongest personal-tracking patterns from our market survey.
+            Everything below is clickable — try toggling items, stepping counters, resetting a "Time Since" card, or holding the deliberate-log button.
+          </p>
+
+          <div class="ux-section">
+            <h2>1. Unified Home Screen ("Today / Now")</h2>
+            <p>Combines Boolean Check-ins, Numeric Counters, and "Time Since" Decay cards in one calm Material 3 list.</p>
+            <div class="ux-two-col">
+              <div class="ux-phone">
+                <div class="ux-phone-status"><span>9:41</span><span>5G · 88%</span></div>
+                <div class="ux-phone-topbar">
+                  <span>OneByOne</span>
+                  <span style="font-size:12px;font-weight:500;color:var(--subtle)" id="uxHomeCounter">1 / 4 done</span>
+                </div>
+                <div class="ux-phone-body">
+                  <div class="ux-chip-row" id="uxHomeFilters">
+                    <button class="ux-chip active" data-filter="all">All</button>
+                    <button class="ux-chip" data-filter="daily">Daily</button>
+                    <button class="ux-chip" data-filter="timesince">Time Since</button>
+                    <button class="ux-chip" data-filter="overdue">Overdue</button>
+                  </div>
+                  <div id="uxHomeList" style="display:flex;flex-direction:column;gap:10px;"></div>
+                </div>
+              </div>
+              <div class="ux-box">
+                <h3>Why this screen works</h3>
+                <ul>
+                  <li><strong>One list, 3 tracker types:</strong> Each card renders the control that matches its data type (checkbox, <code>+1</code> stepper, or <code>Reset</code>).</li>
+                  <li><strong>Filter chips keep focus:</strong> Tap <em>Overdue</em> to see only neglected maintenance items, or <em>Daily</em> for today's routine.</li>
+                  <li><strong>Try it on the left:</strong> Toggle the workout checkbox, bump water to 8/8, or hit <strong>Reset</strong> on <em>Change bedsheets</em> to watch the decay bar refill.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="ux-section">
+            <h2>2. Inline 5-Day Backfill Strip &amp; Habit Strength %</h2>
+            <p>Inspired by <strong>Loop Habit Tracker</strong> &amp; <strong>Way of Life</strong>. Click any day cell to cycle <code>Empty → Done (✓) → Skip (—)</code>.</p>
+            <table id="uxStripTable" style="margin-top:14px;"></table>
+            <p style="font-size:12.5px;color:var(--subtle);">Marking a day as <strong>Skip (—)</strong> (travel, sick day) preserves your Habit Strength % instead of resetting a brittle streak.</p>
+          </div>
+
+          <div class="ux-section">
+            <h2>3. "Time Since" — Decay Bar vs. Milestone Counter</h2>
+            <p>Inspired by <strong>Time Since</strong>, <strong>Days Since</strong>, <strong>Tody</strong>, and <strong>Sweepy</strong>. Drag the slider to simulate days passing.</p>
+            <div class="ux-box" style="margin-top:14px;">
+              <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px;">
+                <span>Simulate elapsed time</span>
+                <span id="uxSimDaysLabel">11 days ago</span>
+              </label>
+              <input type="range" id="uxSimSlider" min="0" max="24" value="11" style="width:100%;margin-bottom:18px;" />
+              <div class="ux-grid-2">
+                <div class="ux-card">
+                  <div class="ux-card-row">
+                    <div>
+                      <div style="font-size:11px;color:var(--subtle);text-transform:uppercase;">Maintenance · Every 10 days</div>
+                      <div class="ux-title" style="margin-top:2px;">Water indoor plants</div>
+                    </div>
+                    <button class="ux-reset-btn" id="uxResetPlant">Done now</button>
+                  </div>
+                  <div style="font-size:28px;font-weight:700;letter-spacing:-0.03em;margin:10px 0 2px;" id="uxPlantHero">11 days</div>
+                  <div class="ux-sub" id="uxPlantStatus">Overdue by 1 day</div>
+                  <div class="ux-bar-track"><div class="ux-bar-fill" id="uxPlantBar"></div></div>
+                  <div class="ux-sub" style="margin-top:10px;" id="uxPlantHist">History: avg every 9.4 days</div>
+                </div>
+                <div class="ux-card">
+                  <div class="ux-card-row">
+                    <div>
+                      <div style="font-size:11px;color:var(--subtle);text-transform:uppercase;">Abstinence / Milestone</div>
+                      <div class="ux-title" style="margin-top:2px;">No late-night soda</div>
+                    </div>
+                    <button class="ux-reset-btn" id="uxResetSoda">Reset</button>
+                  </div>
+                  <div style="font-size:28px;font-weight:700;letter-spacing:-0.03em;margin:10px 0 2px;color:#15803d;" id="uxSodaHero">11 days</div>
+                  <div class="ux-sub" id="uxSodaStatus">Next milestone: 14 days</div>
+                  <div class="ux-bar-track"><div class="ux-bar-fill" id="uxSodaBar" style="background:#15803d;"></div></div>
+                  <div class="ux-sub" style="margin-top:10px;">Personal best: 21 days</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ux-section">
+            <h2>4. Zero-Friction Logging: Actionable Notification, Widgets &amp; Press-and-Hold</h2>
+            <p>Log in under 2 seconds — from the Android notification shade, a home-screen widget, or a deliberate press-and-hold.</p>
+            <div class="ux-grid-2" style="margin-top:14px;">
+              <div class="ux-box">
+                <div style="font-size:11.5px;font-weight:600;color:var(--subtle);margin-bottom:8px;">ANDROID NOTIFICATION SHADE</div>
+                <div class="ux-notif">
+                  <div style="font-size:11.5px;color:var(--subtle);display:flex;justify-content:space-between;margin-bottom:6px;">
+                    <span><strong>OneByOne</strong> · Daily Reminders</span><span>now</span>
+                  </div>
+                  <div class="ux-title">Evening check-in</div>
+                  <div class="ux-sub">Read 20 pages — not logged yet today.</div>
+                  <div class="ux-notif-actions">
+                    <button class="ux-notif-act" onclick="uxNotif('Done — saved to Room DB silently')">Done</button>
+                    <button class="ux-notif-act" onclick="uxNotif('Skipped — Strength % preserved')">Skip</button>
+                    <button class="ux-notif-act" onclick="uxNotif('Snoozed 1h via WorkManager')">Snooze 1h</button>
+                  </div>
+                </div>
+                <div class="ux-toast" id="uxNotifToast">Tap any notification action above to test.</div>
+                <div style="font-size:11.5px;font-weight:600;color:var(--subtle);margin:16px 0 6px;">HOME SCREEN WIDGETS (JETPACK GLANCE)</div>
+                <div class="ux-widget-grid">
+                  <div class="ux-widget" style="text-align:center;">
+                    <div style="font-size:11px;color:var(--subtle);">Haircut</div>
+                    <div style="font-size:24px;font-weight:700;margin:4px 0;">26d</div>
+                    <div style="font-size:11px;color:#b45309;font-weight:600;">Due soon</div>
+                  </div>
+                  <div class="ux-widget">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <div>
+                        <div style="font-size:12px;font-weight:600;">Water Intake</div>
+                        <div style="font-size:12px;color:var(--subtle);" id="uxWidgetWater">5 / 8 glasses</div>
+                      </div>
+                      <button class="ux-step-btn" onclick="uxBumpWater()">+1</button>
+                    </div>
+                    <div class="ux-bar-track"><div class="ux-bar-fill" id="uxWidgetBar" style="width:62.5%;background:var(--accent);"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ux-box">
+                <div style="font-size:11.5px;font-weight:600;color:var(--subtle);margin-bottom:8px;">PRESS-AND-HOLD (ATOMS / STREAKS)</div>
+                <p style="font-size:13px;margin:0 0 14px;">Prevents accidental taps while scrolling and adds a deliberate haptic tick on Android.</p>
+                <button class="ux-hold-btn" id="uxHoldBtn">
+                  <div class="ux-hold-fill" id="uxHoldFill"></div>
+                  <span style="position:relative;z-index:1;" id="uxHoldLabel">Press and hold (0.6s) to log "Morning Workout"</span>
+                </button>
+                <div class="ux-toast" id="uxHoldStatus">Hold the button above without releasing early.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ux-section">
+            <h2>5. Item Detail: Contribution Heatmap &amp; Plain-Language Insights</h2>
+            <p>Inspired by <strong>HabitKit</strong> &amp; <strong>Exist.io</strong>. Click any square to inspect that day's log and note.</p>
+            <div class="ux-box" style="margin-top:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;">
+                <div>
+                  <div style="font-size:15.5px;font-weight:600;">Morning Workout</div>
+                  <div style="font-size:12.5px;color:var(--muted);">Last 12 weeks · Habit Strength: <strong>84%</strong> · Average: <strong>4.3× / week</strong></div>
+                </div>
+                <div style="font-size:12px;color:var(--subtle);">Insight: 90% on weekdays vs 55% on weekends</div>
+              </div>
+              <div class="ux-heatmap" id="uxHeatmap"></div>
+              <div class="ux-toast" id="uxHmToast">Click any tile above to inspect that day's entry.</div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- PROJECT FILES -->
@@ -601,7 +946,16 @@ MainScreenViewModel  ──▶  TrackableRepository  ──▶  TrackableDao (Ro
 
     function switchView(name) {
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
-      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${name}`));
+      document.querySelectorAll(".view").forEach(v => {
+        const isTarget = v.id === `view-${name}`;
+        v.classList.toggle("active", isTarget);
+        if (isTarget) {
+          const frame = v.querySelector("iframe[data-src]");
+          if (frame && !frame.getAttribute("src")) {
+            frame.setAttribute("src", frame.dataset.src);
+          }
+        }
+      });
     }
 
     document.querySelectorAll(".nav-btn").forEach(b => {
@@ -609,6 +963,141 @@ MainScreenViewModel  ──▶  TrackableRepository  ──▶  TrackableDao (Ro
     });
 
     renderStack("ui");
+
+    // --- INLINED UX SAMPLES LOGIC ---
+    let uxFilter = "all";
+    const uxHomeItems = [
+      { id: 1, type: "boolean", title: "Morning workout", sub: "Daily · Strength 84%", done: true, group: "daily" },
+      { id: 2, type: "counter", title: "Drink water", value: 5, target: 8, unit: "glasses", group: "daily" },
+      { id: 3, type: "timesince", title: "Change bedsheets", daysAgo: 16, targetDays: 14, group: "timesince" },
+      { id: 4, type: "timesince", title: "Call parents", daysAgo: 4, targetDays: 7, group: "timesince" }
+    ];
+
+    function uxRenderHome() {
+      const list = document.getElementById("uxHomeList");
+      const filtered = uxHomeItems.filter(it => {
+        if (uxFilter === "all") return true;
+        if (uxFilter === "daily") return it.group === "daily";
+        if (uxFilter === "timesince") return it.type === "timesince";
+        if (uxFilter === "overdue") return it.type === "timesince" && it.daysAgo >= it.targetDays;
+        return true;
+      });
+      const done = uxHomeItems.filter(it =>
+        (it.type === "boolean" && it.done) ||
+        (it.type === "counter" && it.value >= it.target) ||
+        (it.type === "timesince" && it.daysAgo === 0)
+      ).length;
+      document.getElementById("uxHomeCounter").textContent = `${done} / ${uxHomeItems.length} done`;
+      list.innerHTML = filtered.map(it => {
+        if (it.type === "boolean") {
+          return `<div class="ux-card"><div class="ux-card-row"><div><div class="ux-title" style="${it.done ? "text-decoration:line-through;color:var(--subtle)" : ""}">${it.title}</div><div class="ux-sub">${it.sub}</div></div><button class="ux-check ${it.done ? "done" : ""}" onclick="uxToggleBool(${it.id})">${it.done ? "✓" : ""}</button></div></div>`;
+        }
+        if (it.type === "counter") {
+          const pct = Math.min(100, Math.round((it.value / it.target) * 100));
+          return `<div class="ux-card"><div class="ux-card-row"><div><div class="ux-title">${it.title}</div><div class="ux-sub">${it.value} / ${it.target} ${it.unit}</div></div><div class="ux-stepper"><button class="ux-step-btn" onclick="uxStep(${it.id},-1)">−</button><button class="ux-step-btn" onclick="uxStep(${it.id},1)">+</button></div></div><div class="ux-bar-track"><div class="ux-bar-fill" style="width:${pct}%;background:${pct >= 100 ? "#15803d" : "var(--accent)"}"></div></div></div>`;
+        }
+        const ratio = it.daysAgo / it.targetDays;
+        const fresh = Math.max(6, Math.round((1 - Math.min(1, ratio)) * 100));
+        const col = ratio >= 1 ? "#b91c1c" : ratio >= 0.7 ? "#b45309" : "#15803d";
+        const lbl = it.daysAgo === 0 ? "Just now · Fresh" : `${it.daysAgo}d ago · target every ${it.targetDays}d`;
+        return `<div class="ux-card"><div class="ux-card-row"><div><div class="ux-title">${it.title}</div><div class="ux-sub" style="color:${ratio >= 1 ? "#b91c1c" : "var(--subtle)"}">${lbl}</div></div><button class="ux-reset-btn" onclick="uxResetTS(${it.id})">Reset</button></div><div class="ux-bar-track"><div class="ux-bar-fill" style="width:${it.daysAgo === 0 ? 100 : fresh}%;background:${col}"></div></div></div>`;
+      }).join("");
+    }
+    function uxToggleBool(id) { const x = uxHomeItems.find(i => i.id === id); x.done = !x.done; uxRenderHome(); }
+    function uxStep(id, d) { const x = uxHomeItems.find(i => i.id === id); x.value = Math.max(0, x.value + d); uxRenderHome(); }
+    function uxResetTS(id) { const x = uxHomeItems.find(i => i.id === id); x.daysAgo = 0; uxRenderHome(); }
+    document.querySelectorAll("#uxHomeFilters .ux-chip").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#uxHomeFilters .ux-chip").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); uxFilter = b.dataset.filter; uxRenderHome();
+    }));
+
+    const uxStrip = [
+      { name: "Meditate 10m", days: ["done", "done", "skip", "done", "empty"] },
+      { name: "Read 20 pages", days: ["done", "empty", "done", "done", "done"] },
+      { name: "No caffeine after 2pm", days: ["done", "done", "done", "empty", "done"] }
+    ];
+    function uxStrength(days) {
+      const act = days.filter(d => d !== "skip");
+      if (!act.length) return 100;
+      let s = 60; act.forEach(d => { s = d === "done" ? s + (100 - s) * 0.25 : s * 0.86; });
+      return Math.round(s);
+    }
+    function uxRenderStrip() {
+      const rows = uxStrip.map((r, ri) => {
+        const tds = r.days.map((st, di) => `<td style="text-align:center"><button class="ux-day-cell ${st}" onclick="uxCycle(${ri},${di})">${st === "done" ? "✓" : st === "skip" ? "—" : ""}</button></td>`).join("");
+        return `<tr><td><strong>${r.name}</strong></td>${tds}<td style="text-align:center"><strong>${uxStrength(r.days)}%</strong></td></tr>`;
+      }).join("");
+      document.getElementById("uxStripTable").innerHTML = `<thead><tr><th>Item</th><th style="text-align:center">Mon</th><th style="text-align:center">Tue</th><th style="text-align:center">Wed</th><th style="text-align:center">Thu</th><th style="text-align:center">Today</th><th style="text-align:center">Strength</th></tr></thead><tbody>${rows}</tbody>`;
+    }
+    function uxCycle(ri, di) {
+      const o = ["empty", "done", "skip"];
+      uxStrip[ri].days[di] = o[(o.indexOf(uxStrip[ri].days[di]) + 1) % 3];
+      uxRenderStrip();
+    }
+
+    let uxPlant = 11, uxSoda = 11;
+    function uxRenderTS() {
+      document.getElementById("uxSimDaysLabel").textContent = uxPlant === 0 ? "Just now" : `${uxPlant} days ago`;
+      const ratio = uxPlant / 10;
+      const fresh = Math.max(5, Math.round((1 - Math.min(1, ratio)) * 100));
+      const col = ratio >= 1 ? "#b91c1c" : ratio >= 0.7 ? "#b45309" : "#15803d";
+      document.getElementById("uxPlantHero").textContent = uxPlant === 0 ? "Just now" : `${uxPlant} days`;
+      const ps = document.getElementById("uxPlantStatus");
+      ps.textContent = uxPlant === 0 ? "Fresh · Next due in 10 days" : uxPlant < 10 ? `Fresh · Due in ${10 - uxPlant} days` : uxPlant === 10 ? "Due today" : `Overdue by ${uxPlant - 10} days`;
+      ps.style.color = ratio >= 1 ? "#b91c1c" : "var(--subtle)";
+      const pb = document.getElementById("uxPlantBar");
+      pb.style.width = `${uxPlant === 0 ? 100 : fresh}%`; pb.style.background = col;
+      const ms = uxSoda < 7 ? 7 : uxSoda < 14 ? 14 : 30;
+      document.getElementById("uxSodaHero").textContent = uxSoda === 0 ? "Day 0" : `${uxSoda} days`;
+      document.getElementById("uxSodaStatus").textContent = `Next milestone: ${ms} days (${ms - uxSoda} days left)`;
+      document.getElementById("uxSodaBar").style.width = `${Math.min(100, Math.round((uxSoda / ms) * 100))}%`;
+    }
+    document.getElementById("uxSimSlider").addEventListener("input", e => { uxPlant = uxSoda = Number(e.target.value); uxRenderTS(); });
+    document.getElementById("uxResetPlant").addEventListener("click", () => { const p = uxPlant; uxPlant = 0; document.getElementById("uxSimSlider").value = 0; document.getElementById("uxPlantHist").textContent = `Logged ${p}d interval · Bar refilled to 100%`; uxRenderTS(); });
+    document.getElementById("uxResetSoda").addEventListener("click", () => { uxSoda = 0; uxRenderTS(); });
+
+    function uxNotif(msg) { document.getElementById("uxNotifToast").textContent = msg; }
+    let uxWater = 5;
+    function uxBumpWater() { uxWater = uxWater >= 8 ? 0 : uxWater + 1; document.getElementById("uxWidgetWater").textContent = `${uxWater} / 8 glasses`; document.getElementById("uxWidgetBar").style.width = `${Math.round((uxWater / 8) * 100)}%`; }
+
+    let uxHoldT = null, uxHoldS = 0;
+    const uxHoldBtn = document.getElementById("uxHoldBtn");
+    uxHoldBtn.addEventListener("pointerdown", () => {
+      uxHoldS = performance.now();
+      document.getElementById("uxHoldStatus").textContent = "Keep holding...";
+      function tick(now) {
+        const pct = Math.min(100, ((now - uxHoldS) / 600) * 100);
+        document.getElementById("uxHoldFill").style.width = `${pct}%`;
+        if (pct >= 100) {
+          document.getElementById("uxHoldLabel").textContent = "✓ Logged Morning Workout";
+          document.getElementById("uxHoldStatus").textContent = "Completed! (On Android this fires a crisp haptic tick and writes to Room.)";
+          uxHoldT = null;
+          setTimeout(() => { document.getElementById("uxHoldFill").style.width = "0%"; document.getElementById("uxHoldLabel").textContent = 'Press and hold (0.6s) to log "Morning Workout"'; }, 1600);
+          return;
+        }
+        uxHoldT = requestAnimationFrame(tick);
+      }
+      uxHoldT = requestAnimationFrame(tick);
+    });
+    function uxCancelHold() {
+      if (uxHoldT) { cancelAnimationFrame(uxHoldT); uxHoldT = null; document.getElementById("uxHoldFill").style.width = "0%"; document.getElementById("uxHoldStatus").textContent = "Released early — accidental tap prevented."; }
+    }
+    uxHoldBtn.addEventListener("pointerup", uxCancelHold);
+    uxHoldBtn.addEventListener("pointerleave", uxCancelHold);
+
+    const uxLvls = [3,2,3,0,2,3,1,2,3,3,2,0,1,3,3,3,2,2,"skip",2,3,0,2,3,3,2,1,3,3,2,0,3,3,2,2,1,3,3,2,3,0,2,3,3,2,1,2,3];
+    const uxNotes = { 3: "45m run + stretching", 2: "30m strength session", 1: "Quick 15m mobility", 0: "Rest / not logged", skip: "Skipped — traveling" };
+    const uxHm = document.getElementById("uxHeatmap");
+    uxLvls.forEach((lvl, i) => {
+      const c = document.createElement("div");
+      c.className = "ux-hm-cell"; c.dataset.level = String(lvl);
+      c.addEventListener("click", () => { document.getElementById("uxHmToast").textContent = `${47 - i === 0 ? "Today" : `${47 - i} days ago`}: ${uxNotes[lvl]}`; });
+      uxHm.appendChild(c);
+    });
+
+    uxRenderHome();
+    uxRenderStrip();
+    uxRenderTS();
   </script>
 </body>
 </html>
