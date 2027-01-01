@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneByOne — Data Model Explorer</title>
+  <script src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --canvas: #f8fafc;
+      --surface: #f8f9fa;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-rows: 48px 1fr;
+      height: 100vh;
+    }
+
+    .toolbar-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .title {
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .version-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, .file-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    button:hover, .file-btn:hover {
+      background: var(--surface);
+      border-color: #9ca3af;
+    }
+
+    button.active {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+    }
+
+    .main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      min-height: 0;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      background-color: var(--canvas);
+      background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    #cy {
+      width: 100%;
+      height: 100%;
+    }
+
+    .legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 12px;
+      display: flex;
+      gap: 14px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1.5px solid #334155;
+      background: #ffffff;
+    }
+
+    aside {
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      gap: 4px;
+    }
+
+    .tab {
+      border: none;
+      background: transparent;
+      color: var(--subtle);
+      padding: 10px 10px;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .tab:hover {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: transparent;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 18px 0 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface);
+      color: var(--subtle);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    code {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .query-item {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
+
+    .query-sig {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .query-sql {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--code-bg);
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="toolbar-bar">
+      <div class="title">
+        Data Model Explorer
+        <span class="version-tag" id="schemaVersionBadge">· Room v1 (onebyone.db)</span>
+      </div>
+      <div class="controls">
+        <button id="togglePlannedBtn" class="active">Show planned hooks</button>
+        <button id="fitBtn">Fit view</button>
+        <label class="file-btn" title="Load any exported Room schema JSON from app/schemas/">
+          Load Room JSON
+          <input type="file" id="schemaFileInput" accept=".json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="canvas-wrap">
+        <div id="cy"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="border-color:#0f766e; background:#f0fdfa"></span>Room table</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#1d4ed8; background:#eff6ff"></span>Store / Repository</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#4b5563; background:#ffffff"></span>UI / Background</div>
+          <div class="legend-item"><span class="swatch" style="border-color:#9ca3af; border-style:dashed; background:#f9fafb"></span>Planned</div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="tabs">
+          <button class="tab active" data-tab="inspector">Inspector</button>
+          <button class="tab" data-tab="ddl">SQL &amp; JSON</button>
+          <button class="tab" data-tab="notes">Notes</button>
+        </div>
+
+        <div class="panel-body" id="tab-inspector"></div>
+        <div class="panel-body hidden" id="tab-ddl"></div>
+        <div class="panel-body hidden" id="tab-notes"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    let currentRoomSchema = {
+      formatVersion: 1,
+      database: {
+        version: 1,
+        identityHash: "98591b06f9e275c23e1edb1177bcc12a",
+        entities: [
+          {
+            tableName: "trackables",
+            createSql: "CREATE TABLE IF NOT EXISTS `trackables` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `isCompletedToday` INTEGER NOT NULL, `updatedAtEpochMs` INTEGER NOT NULL, `needsSync` INTEGER NOT NULL)",
+            fields: [
+              { fieldPath: "id", columnName: "id", affinity: "INTEGER", kotlinType: "Long", notNull: true, notes: "Auto-increment primary key" },
+              { fieldPath: "title", columnName: "title", affinity: "TEXT", kotlinType: "String", notNull: true, notes: "Item name" },
+              { fieldPath: "isCompletedToday", columnName: "isCompletedToday", affinity: "INTEGER", kotlinType: "Boolean", notNull: true, notes: "Starter completion flag (0/1)" },
+              { fieldPath: "updatedAtEpochMs", columnName: "updatedAtEpochMs", affinity: "INTEGER", kotlinType: "Long", notNull: true, notes: "UTC timestamp for sync" },
+              { fieldPath: "needsSync", columnName: "needsSync", affinity: "INTEGER", kotlinType: "Boolean", notNull: true, notes: "Dirty flag for incremental sync" }
+            ],
+            primaryKey: { autoGenerate: true, columnNames: ["id"] }
+          }
+        ]
+      }
+    };
+
+    const nodeDetails = {
+      room_trackables: {
+        title: "trackables",
+        kind: "Room SQLite table · onebyone.db",
+        file: "data/local/TrackableEntity.kt",
+        description: "Primary local-first table storing daily tracked items. Includes updatedAtEpochMs and needsSync so future Google Drive / Sheets sync only pushes changed rows.",
+        queries: [
+          { sig: "observeAll() → Flow<List<TrackableEntity>>", sql: "SELECT * FROM trackables ORDER BY id DESC" },
+          { sig: "getPendingSync() → List<TrackableEntity>", sql: "SELECT * FROM trackables WHERE needsSync = 1" },
+          { sig: "insert(item) → Long", sql: "INSERT OR REPLACE INTO trackables (...)" },
+          { sig: "setCompleted(id, completed, updatedAtEpochMs)", sql: "UPDATE trackables SET isCompletedToday = :completed, updatedAtEpochMs = :updatedAtEpochMs, needsSync = 1 WHERE id = :id" },
+          { sig: "deleteById(id)", sql: "DELETE FROM trackables WHERE id = :id" }
+        ]
+      },
+      datastore_prefs: {
+        title: "onebyone_prefs",
+        kind: "Jetpack DataStore (Preferences)",
+        file: "data/local/UserPreferencesStore.kt",
+        description: "Typed async key-value store for lightweight app metadata and settings.",
+        keys: [
+          { name: "last_background_run_epoch_ms", type: "Long?", notes: "Updated each time SyncPlaceholderWorker finishes" }
+        ]
+      },
+      repo_trackable: {
+        title: "TrackableRepository",
+        kind: "Repository (LocalTrackableRepository)",
+        file: "data/repository/TrackableRepository.kt",
+        description: "Boundary between Room and the UI layer. Future Google Sheets sync and domain mapping plug in here without touching Compose screens.",
+        contract: [
+          "val items: Flow<List<TrackableEntity>>",
+          "suspend fun add(title: String)",
+          "suspend fun toggleCompleted(id: Long, currentlyCompleted: Boolean)",
+          "suspend fun delete(id: Long)",
+          "suspend fun getPendingSyncCount(): Int"
+        ]
+      },
+      vm_main: {
+        title: "MainScreenViewModel",
+        kind: "State holder · StateFlow<MainScreenUiState>",
+        file: "ui/main/MainScreenViewModel.kt",
+        description: "Maps Room's reactive Flow into Loading / Success(items, completedCount) / Error states using SharingStarted.WhileSubscribed(5_000)."
+      },
+      ui_main: {
+        title: "MainScreen",
+        kind: "Jetpack Compose (Material 3)",
+        file: "ui/main/MainScreen.kt",
+        description: "Single starter screen to add, toggle, and delete items in Room, plus a bell icon to test Android 13+ notifications."
+      },
+      worker_sync: {
+        title: "SyncPlaceholderWorker",
+        kind: "WorkManager · Periodic (6h, BatteryNotLow)",
+        file: "worker/SyncPlaceholderWorker.kt",
+        description: "Doze-aware periodic worker scheduled on app boot. Currently logs its run timestamp to DataStore; reserved for incremental Drive/Sheets sync."
+      },
+      notifications: {
+        title: "NotificationHelper",
+        kind: "NotificationCompat · Channel: onebyone_reminders",
+        file: "notifications/NotificationHelper.kt",
+        description: "Registers the Daily Reminders notification channel on startup and verifies POST_NOTIFICATIONS before posting."
+      },
+      planned_sheets: {
+        title: "Google Drive & Sheets Sync",
+        kind: "Planned (PRD 001)",
+        file: "docs/prds/001-initial-requirements.md",
+        description: "User-owned Google Sheet in their own Drive via the narrow drive.file scope. WorkManager pushes rows where needsSync = 1."
+      },
+      planned_location: {
+        title: "Geofencing & Location",
+        kind: "Planned (PRD 001)",
+        file: "docs/prds/001-initial-requirements.md",
+        description: "Low-battery Geofencing and FusedLocationProvider for place-based triggers or location-tagged entries."
+      }
+    };
+
+    let showPlanned = true;
+    let cy = null;
+
+    function buildElements() {
+      const entityNodes = currentRoomSchema.database.entities.map((ent, idx) => {
+        const nodeId = ent.tableName === "trackables" ? "room_trackables" : `room_${ent.tableName}`;
+        const pkCols = ent.primaryKey?.columnNames || [];
+        const cols = ent.fields.map(f => `${pkCols.includes(f.columnName) ? "PK " : "   "}${f.columnName}: ${f.affinity}`).join("\n");
+        return {
+          data: {
+            id: nodeId,
+            label: `${ent.tableName}\n────────────────────\n${cols}`,
+            category: "room",
+            entity: ent
+          },
+          position: { x: 170, y: 170 + idx * 200 }
+        };
+      });
+
+      const baseNodes = [
+        ...entityNodes,
+        { data: { id: "datastore_prefs", label: "onebyone_prefs\n(DataStore)\n────────────────────\nlast_background_run_epoch_ms", category: "store" }, position: { x: 170, y: 400 } },
+        { data: { id: "repo_trackable", label: "TrackableRepository", category: "store" }, position: { x: 460, y: 170 } },
+        { data: { id: "vm_main", label: "MainScreenViewModel\nStateFlow<UiState>", category: "app" }, position: { x: 720, y: 170 } },
+        { data: { id: "ui_main", label: "MainScreen\n(Compose)", category: "app" }, position: { x: 960, y: 170 } },
+        { data: { id: "worker_sync", label: "SyncPlaceholderWorker\n(WorkManager · 6h)", category: "app" }, position: { x: 460, y: 400 } },
+        { data: { id: "notifications", label: "NotificationHelper\n(reminders channel)", category: "app" }, position: { x: 960, y: 400 } }
+      ];
+
+      const baseEdges = [
+        { data: { id: "e1", source: "room_trackables", target: "repo_trackable", label: "Room Flow" } },
+        { data: { id: "e2", source: "repo_trackable", target: "vm_main", label: "items" } },
+        { data: { id: "e3", source: "vm_main", target: "ui_main", label: "uiState" } },
+        { data: { id: "e4", source: "ui_main", target: "notifications", label: "test alert" } },
+        { data: { id: "e5", source: "worker_sync", target: "datastore_prefs", label: "last run" } }
+      ];
+
+      const plannedNodes = [
+        { data: { id: "planned_sheets", label: "Google Drive / Sheets\n(planned)", category: "planned" }, position: { x: 720, y: 400 } },
+        { data: { id: "planned_location", label: "Geofencing / Location\n(planned)", category: "planned" }, position: { x: 170, y: 550 } }
+      ];
+
+      const plannedEdges = [
+        { data: { id: "p1", source: "room_trackables", target: "worker_sync", label: "needsSync = 1", planned: true } },
+        { data: { id: "p2", source: "worker_sync", target: "planned_sheets", label: "sync", planned: true } },
+        { data: { id: "p3", source: "planned_location", target: "room_trackables", label: "place logs", planned: true } }
+      ];
+
+      return showPlanned ? [...baseNodes, ...plannedNodes, ...baseEdges, ...plannedEdges] : [...baseNodes, ...baseEdges];
+    }
+
+    function initGraph(selectId = "room_trackables") {
+      if (cy) cy.destroy();
+
+      cy = cytoscape({
+        container: document.getElementById("cy"),
+        elements: buildElements(),
+        layout: { name: "preset" },
+        minZoom: 0.45,
+        maxZoom: 2.0,
+        style: [
+          {
+            selector: "node",
+            style: {
+              "shape": "round-rectangle",
+              "width": "label",
+              "height": "label",
+              "padding": "12px",
+              "label": "data(label)",
+              "text-wrap": "wrap",
+              "text-valign": "center",
+              "text-halign": "center",
+              "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+              "font-size": "11px",
+              "line-height": 1.35,
+              "color": "#111827",
+              "background-color": "#ffffff",
+              "border-width": 1.5,
+              "border-color": "#94a3b8"
+            }
+          },
+          { selector: "node[category='room']", style: { "border-color": "#0f766e", "background-color": "#f0fdfa" } },
+          { selector: "node[category='store']", style: { "border-color": "#1d4ed8", "background-color": "#eff6ff" } },
+          { selector: "node[category='app']", style: { "border-color": "#64748b", "background-color": "#ffffff" } },
+          { selector: "node[category='planned']", style: { "border-color": "#9ca3af", "border-style": "dashed", "background-color": "#f9fafb", "color": "#4b5563" } },
+          {
+            selector: "node:selected",
+            style: {
+              "border-width": 2.5,
+              "border-color": "#1d4ed8",
+              "overlay-color": "#1d4ed8",
+              "overlay-opacity": 0.08,
+              "overlay-padding": 5
+            }
+          },
+          {
+            selector: "edge",
+            style: {
+              "curve-style": "bezier",
+              "width": 1.5,
+              "line-color": "#94a3b8",
+              "target-arrow-color": "#94a3b8",
+              "target-arrow-shape": "triangle",
+              "arrow-scale": 0.9,
+              "label": "data(label)",
+              "font-size": "10.5px",
+              "color": "#4b5563",
+              "text-background-color": "#f8fafc",
+              "text-background-opacity": 0.95,
+              "text-background-padding": "3px"
+            }
+          },
+          {
+            selector: "edge[?planned]",
+            style: {
+              "line-style": "dashed",
+              "line-color": "#cbd5e1",
+              "target-arrow-color": "#cbd5e1",
+              "color": "#6b7280"
+            }
+          }
+        ]
+      });
+
+      cy.on("tap", "node", (evt) => {
+        renderInspector(evt.target.id(), evt.target.data("entity"));
+      });
+
+      cy.fit(undefined, 48);
+      const initial = cy.getElementById(selectId);
+      if (initial.length) {
+        initial.select();
+        renderInspector(selectId, initial.data("entity"));
+      }
+      renderDdlTab();
+      renderNotesTab();
+    }
+
+    function renderInspector(nodeId, roomEntity) {
+      const el = document.getElementById("tab-inspector");
+      const info = nodeDetails[nodeId];
+
+      if (roomEntity) {
+        const pkCols = roomEntity.primaryKey?.columnNames || [];
+        const rows = roomEntity.fields.map(f => {
+          const tags = [];
+          if (pkCols.includes(f.columnName)) tags.push('<span class="tag">PK</span>');
+          if (f.notNull) tags.push('<span class="tag">NOT NULL</span>');
+          return `
+            <tr>
+              <td><code>${f.columnName}</code><div style="margin-top:3px">${tags.join("")}</div></td>
+              <td><code>${f.kotlinType || "—"}</code><div style="color:var(--subtle);font-size:11px">${f.affinity}</div></td>
+              <td style="color:var(--muted)">${f.notes || ""}</td>
+            </tr>`;
+        }).join("");
+
+        const queriesHtml = info?.queries ? `
+          <div class="section-label">DAO Queries</div>
+          ${info.queries.map(q => `
+            <div class="query-item">
+              <div class="query-sig"><code>${q.sig}</code></div>
+              <div class="query-sql"><code>${q.sql}</code></div>
+            </div>
+          `).join("")}
+        ` : "";
+
+        el.innerHTML = `
+          <h2>${roomEntity.tableName}</h2>
+          <div class="meta">${info?.kind || "Room SQLite table"}<br/><code>${info?.file || "Loaded from Room JSON"}</code></div>
+          <p class="desc">${info?.description || ""}</p>
+          <div class="section-label">Columns (${roomEntity.fields.length})</div>
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Notes</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          ${queriesHtml}
+        `;
+        return;
+      }
+
+      if (!info) return;
+
+      const keysHtml = info.keys ? `
+        <div class="section-label">Keys</div>
+        <table>
+          <thead><tr><th>Key</th><th>Type</th><th>Notes</th></tr></thead>
+          <tbody>${info.keys.map(k => `<tr><td><code>${k.name}</code></td><td><code>${k.type}</code></td><td style="color:var(--muted)">${k.notes}</td></tr>`).join("")}</tbody>
+        </table>
+      ` : "";
+
+      const contractHtml = info.contract ? `
+        <div class="section-label">Interface</div>
+        <pre>${info.contract.join("\n")}</pre>
+      ` : "";
+
+      el.innerHTML = `
+        <h2>${info.title}</h2>
+        <div class="meta">${info.kind}<br/><code>${info.file}</code></div>
+        <p class="desc">${info.description}</p>
+        ${keysHtml}
+        ${contractHtml}
+      `;
+    }
+
+    function renderDdlTab() {
+      const el = document.getElementById("tab-ddl");
+      const ddl = currentRoomSchema.database.entities
+        .map(e => e.createSql.replace("${TABLE_NAME}", e.tableName) + ";")
+        .join("\n\n");
+
+      el.innerHTML = `
+        <div class="section-label" style="margin-top:0">SQLite DDL (Room v${currentRoomSchema.database.version})</div>
+        <pre>${ddl}</pre>
+        <div class="section-label">Exported Schema JSON</div>
+        <pre>${JSON.stringify(currentRoomSchema, null, 2)}</pre>
+      `;
+    }
+
+    function renderNotesTab() {
+      const db = currentRoomSchema.database;
+      document.getElementById("tab-notes").innerHTML = `
+        <div class="section-label" style="margin-top:0">Database Snapshot</div>
+        <p class="desc"><code>onebyone.db</code> · version <strong>${db.version}</strong> · ${db.entities.length} table(s)<br/>Identity hash: <code>${db.identityHash}</code></p>
+        <div class="section-label">Next Schema Evolution</div>
+        <p class="desc">
+          Right now <code>isCompletedToday</code> lives directly on <code>trackables</code> to keep the barebones starter minimal.
+          Once we add daily history and Google Sheets rows per date, the cleanest next step is splitting item definitions
+          (<code>trackables</code>) from dated records (<code>entries</code> keyed by <code>trackable_id + date</code>).
+        </p>
+      `;
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["inspector", "ddl", "notes"].forEach(id => {
+          document.getElementById(`tab-${id}`).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    document.getElementById("togglePlannedBtn").addEventListener("click", (e) => {
+      showPlanned = !showPlanned;
+      e.target.classList.toggle("active", showPlanned);
+      initGraph();
+    });
+
+    document.getElementById("fitBtn").addEventListener("click", () => {
+      if (cy) cy.fit(undefined, 48);
+    });
+
+    document.getElementById("schemaFileInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed.database?.entities) throw new Error("Not a Room schema JSON");
+          currentRoomSchema = parsed;
+          document.getElementById("schemaVersionBadge").textContent = `· Room v${parsed.database.version} (onebyone.db)`;
+          initGraph();
+        } catch (err) {
+          alert("Could not parse Room schema JSON: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    initGraph();
+  </script>
+</body>
+</html>
