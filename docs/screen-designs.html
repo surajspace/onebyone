@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OneByOne — Screen Designs</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-2: #f1f5f9;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --muted: #4b5563;
+      --subtle: #6b7280;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --code-bg: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 28px 80px;
+    }
+
+    .top-intro h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0 0 6px;
+    }
+
+    .top-intro p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    /* Screen switcher strip */
+    .screen-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .screen-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .screen-pill.active {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .screen-pill.upcoming {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .pill-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #4b5563;
+      font-weight: 600;
+    }
+
+    /* Prototype Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 24px;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: #111827;
+      border-color: #111827;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .seg-btn.privacy-on {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+      font-weight: 600;
+    }
+
+    /* Main Workspace: Phone + Engineering Notes */
+    .workspace {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Realistic Android Phone Frame */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phone {
+      --p-bg: #f4f6fb;
+      --p-surface: #ffffff;
+      --p-surface-alt: #e8eef9;
+      --p-text: #111827;
+      --p-muted: #526071;
+      --p-subtle: #748091;
+      --p-border: rgba(15, 23, 42, 0.08);
+      --p-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --p-accent: #1d4ed8;
+      --p-accent-bg: #dbeafe;
+      --p-sheet-bg: #ffffff;
+      --p-scrim: rgba(15, 23, 42, 0.45);
+      --p-input-bg: #f8fafc;
+
+      /* Module tonal palettes (Light) */
+      --t-habits-bg: #ecfdf5; --t-habits-ink: #065f46; --t-habits-accent: #10b981;
+      --t-funds-bg: #eef2ff;  --t-funds-ink: #312e81;  --t-funds-accent: #4f46e5;
+      --t-health-bg: #fff1f2; --t-health-ink: #9f1239; --t-health-accent: #e11d48;
+      --t-fuel-bg: #fffbeb;   --t-fuel-ink: #92400e;   --t-fuel-accent: #d97706;
+      --t-movies-bg: #f5f3ff; --t-movies-ink: #5b21b6; --t-movies-accent: #7c3aed;
+      --t-recipes-bg: #fff7ed;--t-recipes-ink: #9a3412;--t-recipes-accent: #ea580c;
+
+      width: 372px;
+      height: 760px;
+      background: var(--p-bg);
+      color: var(--p-text);
+      border: 9px solid #1e293b;
+      border-radius: 42px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .phone.dark {
+      --p-bg: #0f141c;
+      --p-surface: #18202c;
+      --p-surface-alt: #232e3f;
+      --p-text: #f1f5f9;
+      --p-muted: #94a3b8;
+      --p-subtle: #64748b;
+      --p-border: rgba(255, 255, 255, 0.08);
+      --p-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --p-accent: #60a5fa;
+      --p-accent-bg: rgba(59, 130, 246, 0.2);
+      --p-sheet-bg: #18202c;
+      --p-scrim: rgba(0, 0, 0, 0.65);
+      --p-input-bg: #0f141c;
+
+      /* Module tonal palettes (Dark Material 3 Expressive) */
+      --t-habits-bg: #10261f; --t-habits-ink: #6ee7b7; --t-habits-accent: #34d399;
+      --t-funds-bg: #171c36;  --t-funds-ink: #a5b4fc;  --t-funds-accent: #818cf8;
+      --t-health-bg: #2b151e; --t-health-ink: #fda4af; --t-health-accent: #fb7185;
+      --t-fuel-bg: #281f12;   --t-fuel-ink: #fcd34d;   --t-fuel-accent: #fbbf24;
+      --t-movies-bg: #211834; --t-movies-ink: #c4b5fd; --t-movies-accent: #a78bfa;
+      --t-recipes-bg: #2a1a12;--t-recipes-ink: #fdba74;--t-recipes-accent: #fb923c;
+    }
+
+    /* Status bar + punch-hole camera */
+    .p-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 22px 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--p-muted);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .p-camera {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #0f172a;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 10px;
+    }
+
+    /* Top App Bar */
+    .p-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 18px 10px;
+      flex-shrink: 0;
+    }
+
+    .p-brand-title {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .p-brand-date {
+      font-size: 11.5px;
+      color: var(--p-subtle);
+      font-weight: 500;
+    }
+
+    .p-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .p-icon-btn {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      border: 1px solid var(--p-border);
+      background: var(--p-surface);
+      color: var(--p-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .p-icon-btn:active { transform: scale(0.94); }
+    .p-icon-btn.active {
+      background: var(--p-accent-bg);
+      color: var(--p-accent);
+      border-color: transparent;
+    }
+
+    .p-sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    /* Universal Search Bar (collapsible) */
+    .p-search-wrap {
+      padding: 0 16px 10px;
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .p-search-wrap.open { display: block; }
+
+    .p-search-input {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--p-border);
+      background: var(--p-surface);
+      color: var(--p-text);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .p-search-input:focus { border-color: var(--p-accent); }
+
+    /* Scrollable Phone Content */
+    .p-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 14px 20px;
+      scrollbar-width: none;
+    }
+    .p-scroll::-webkit-scrollbar { display: none; }
+
+    /* Pulse / Attention Banner */
+    .p-pulse {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--p-shadow);
+    }
+
+    .p-pulse-text {
+      font-size: 12px;
+      color: var(--p-muted);
+      line-height: 1.35;
+    }
+
+    .p-pulse-text strong { color: var(--p-text); }
+
+    .p-pulse-action {
+      appearance: none;
+      border: none;
+      background: var(--p-accent-bg);
+      color: var(--p-accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Bento Grid of 6 Modules */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .bento-grid.compact-list {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .mod-tile {
+      border-radius: 22px;
+      padding: 13px 13px 12px;
+      border: 1px solid var(--p-border);
+      box-shadow: var(--p-shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 152px;
+      position: relative;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      text-align: left;
+    }
+
+    .bento-grid.compact-list .mod-tile {
+      min-height: auto;
+      flex-direction: row;
+      align-items: center;
+      padding: 12px 14px;
+      gap: 12px;
+    }
+
+    .mod-tile:hover { transform: translateY(-1px); }
+    .mod-tile:active { transform: scale(0.985); }
+
+    .mod-tile.mod-habits  { background: var(--t-habits-bg); }
+    .mod-tile.mod-funds   { background: var(--t-funds-bg); }
+    .mod-tile.mod-health  { background: var(--t-health-bg); }
+    .mod-tile.mod-fuel    { background: var(--t-fuel-bg); }
+    .mod-tile.mod-movies  { background: var(--t-movies-bg); }
+    .mod-tile.mod-recipes { background: var(--t-recipes-bg); }
+
+    .mod-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mod-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .mod-habits .mod-badge  { color: var(--t-habits-ink); }
+    .mod-funds .mod-badge   { color: var(--t-funds-ink); }
+    .mod-health .mod-badge  { color: var(--t-health-ink); }
+    .mod-fuel .mod-badge    { color: var(--t-fuel-ink); }
+    .mod-movies .mod-badge  { color: var(--t-movies-ink); }
+    .mod-recipes .mod-badge { color: var(--t-recipes-ink); }
+
+    .mod-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5px;
+      flex-shrink: 0;
+    }
+
+    .phone.dark .mod-icon { background: rgba(255, 255, 255, 0.08); }
+
+    .mod-plus {
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: #111827;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      transition: transform 0.1s ease;
+    }
+
+    .phone.dark .mod-plus {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+    }
+
+    .mod-plus:hover { transform: scale(1.06); }
+    .mod-plus:active { transform: scale(0.92); }
+
+    .mod-metric-area {
+      margin: 10px 0 6px;
+    }
+
+    .bento-grid.compact-list .mod-metric-area {
+      margin: 0;
+      flex: 1;
+    }
+
+    .mod-hero {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--p-text);
+      transition: filter 0.2s ease;
+    }
+
+    .bento-grid.compact-list .mod-hero {
+      font-size: 16px;
+    }
+
+    .mod-hero.blurred {
+      filter: blur(5.5px);
+      user-select: none;
+    }
+
+    .mod-sub {
+      font-size: 11.2px;
+      color: var(--p-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .mod-lock-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.06);
+      color: var(--p-muted);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .phone.dark .mod-lock-tag { background: rgba(255, 255, 255, 0.1); }
+
+    /* Micro visualizations inside tiles */
+    .micro-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .micro-dot {
+      flex: 1;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .phone.dark .micro-dot { background: rgba(255, 255, 255, 0.12); }
+    .micro-dot.filled { background: var(--t-habits-accent); }
+
+    .micro-spark {
+      width: 100%;
+      height: 22px;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .micro-chips {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .micro-chip {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--p-muted);
+    }
+
+    .phone.dark .micro-chip { background: rgba(255, 255, 255, 0.08); }
+
+    .bento-grid.compact-list .micro-dots,
+    .bento-grid.compact-list .micro-spark,
+    .bento-grid.compact-list .micro-chips { display: none; }
+
+    /* Bottom Footer inside Hub */
+    .p-footer-bar {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--p-muted);
+    }
+
+    .p-footer-pill {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--p-accent);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    /* Android Gesture Nav Bar */
+    .p-nav-handle-wrap {
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--p-bg);
+    }
+
+    .p-nav-handle {
+      width: 108px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--p-subtle);
+      opacity: 0.4;
+    }
+
+    /* Simulated In-Phone Module Sub-screen */
+    .p-subscreen {
+      position: absolute;
+      inset: 0;
+      background: var(--p-bg);
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .p-subscreen.open { transform: translateX(0); }
+
+    .p-sub-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 12px;
+      border-bottom: 1px solid var(--p-border);
+    }
+
+    .p-back-btn {
+      appearance: none;
+      border: 1px solid var(--p-border);
+      background: var(--p-surface);
+      color: var(--p-text);
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p-sub-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px 24px;
+    }
+
+    .p-sub-card {
+      background: var(--p-surface);
+      border: 1px solid var(--p-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+
+    /* Simulated Modal Bottom Sheet (Quick Add / Biometric) */
+    .p-scrim {
+      position: absolute;
+      inset: 0;
+      background: var(--p-scrim);
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .p-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .p-sheet {
+      width: 100%;
+      background: var(--p-sheet-bg);
+      color: var(--p-text);
+      border-radius: 26px 26px 0 0;
+      padding: 10px 18px 22px;
+      transform: translateY(100%);
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+      max-height: 78%;
+      overflow-y: auto;
+    }
+
+    .p-scrim.open .p-sheet { transform: translateY(0); }
+
+    .p-sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--p-subtle);
+      opacity: 0.35;
+      margin: 0 auto 12px;
+    }
+
+    .p-sheet h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .p-sheet-sub {
+      font-size: 12px;
+      color: var(--p-muted);
+      margin: 0 0 14px;
+    }
+
+    .p-field {
+      margin-bottom: 10px;
+    }
+
+    .p-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--p-muted);
+      margin-bottom: 4px;
+    }
+
+    .p-field input, .p-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--p-border);
+      background: var(--p-input-bg);
+      color: var(--p-text);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .p-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .p-calc-preview {
+      background: var(--p-accent-bg);
+      color: var(--p-accent);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin: 8px 0 12px;
+    }
+
+    .p-primary-btn {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      background: #1d4ed8;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 14px;
+      cursor: pointer;
+    }
+
+    .p-primary-btn:hover { background: #1e40af; }
+
+    .p-toast {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 28px;
+      background: #111827;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 10px 14px;
+      border-radius: 12px;
+      z-index: 40;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .p-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Quick Habit Checklist inside sheet */
+    .p-check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: var(--p-input-bg);
+      border: 1px solid var(--p-border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .p-check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1.5px solid var(--p-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .p-check-box.done {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+
+    /* Right-hand Inspector & Engineering Callouts */
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .info-card h2 {
+      font-size: 15.5px;
+      font-weight: 650;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .info-card p {
+      margin: 0 0 10px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .info-card li { margin-bottom: 7px; }
+    .info-card li:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    /* Live Android Architecture Trace */
+    .trace-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .trace-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .trace-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93c5fd;
+    }
+
+    .trace-clear {
+      appearance: none;
+      background: rgba(255,255,255,0.08);
+      border: none;
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .trace-lines {
+      max-height: 145px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .trace-line { color: #cbd5e1; }
+    .trace-tag { color: #34d399; font-weight: 600; }
+    .trace-key { color: #fbbf24; }
+
+    .eng-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .eng-table th, .eng-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .eng-table th {
+      font-size: 11.5px;
+      color: var(--subtle);
+      font-weight: 600;
+      background: #ffffff;
+    }
+
+    .phone-caption {
+      font-size: 12px;
+      color: var(--subtle);
+      text-align: center;
+      max-width: 350px;
+    }
+
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; }
+      .page { padding: 20px 16px 64px; }
+      .phone { width: 100%; max-width: 372px; height: 730px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-intro">
+      <h1>Screen Designs</h1>
+      <p>
+        Interactive Material 3 screen prototypes for OneByOne's 6-module personal hub.
+        Everything inside the phone frame is clickable — tap any tile to open its module view, tap <strong>+</strong> for instant quick-input, or toggle <strong>Privacy Shield</strong> to preview biometric gating on Funds &amp; Health.
+      </p>
+    </div>
+
+    <div class="screen-tabs">
+      <button class="screen-pill active">01 · Main Hub</button>
+      <button class="screen-pill upcoming" disabled>02 · Habits <span class="pill-tag">Next</span></button>
+      <button class="screen-pill upcoming" disabled>03 · Funds <span class="pill-tag">Next</span></button>
+      <button class="screen-pill upcoming" disabled>04 · Health <span class="pill-tag">Next</span></button>
+      <button class="screen-pill upcoming" disabled>05 · Car &amp; Fuel <span class="pill-tag">Next</span></button>
+      <button class="screen-pill upcoming" disabled>06 · Movies <span class="pill-tag">Next</span></button>
+      <button class="screen-pill upcoming" disabled>07 · Recipes <span class="pill-tag">Next</span></button>
+    </div>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <span class="control-label">Theme</span>
+        <button class="seg-btn active" id="btnLight" onclick="setTheme('light')">Light M3</button>
+        <button class="seg-btn" id="btnDark" onclick="setTheme('dark')">Dark OLED</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Layout</span>
+        <button class="seg-btn active" id="btnBento" onclick="setLayout('bento')">Bento Grid</button>
+        <button class="seg-btn" id="btnCompact" onclick="setLayout('compact')">Compact List</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Security</span>
+        <button class="seg-btn" id="btnPrivacy" onclick="togglePrivacy()">Privacy Shield: Off</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: INTERACTIVE ANDROID PHONE PROTOTYPE -->
+      <div class="phone-wrap">
+        <div class="phone" id="phone">
+          <div class="p-status">
+            <span>9:41</span>
+            <div class="p-camera"></div>
+            <span>5G · 88%</span>
+          </div>
+
+          <div class="p-topbar">
+            <div>
+              <div class="p-brand-title">OneByOne</div>
+              <div class="p-brand-date">Sat, Jan 2 · Personal Hub</div>
+            </div>
+            <div class="p-icon-row">
+              <button class="p-icon-btn" id="pSearchBtn" title="Universal Search" onclick="toggleSearch()">⌕</button>
+              <button class="p-icon-btn" id="pPrivacyBtn" title="Toggle Privacy Blur" onclick="togglePrivacy()">👁</button>
+              <button class="p-icon-btn" title="Sync Status" onclick="showSyncStatus()"><span class="p-sync-dot"></span></button>
+            </div>
+          </div>
+
+          <div class="p-search-wrap" id="pSearchWrap">
+            <input class="p-search-input" id="pSearchInput" type="text" placeholder="Filter modules or quick actions (e.g. fuel, pdf, dal)..." oninput="renderTiles()" />
+          </div>
+
+          <div class="p-scroll">
+            <div class="p-pulse" id="pPulse">
+              <div class="p-pulse-text" id="pPulseText">
+                <strong>Today:</strong> 2 habits left · <em>Bedsheets</em> 16d ago
+              </div>
+              <button class="p-pulse-action" onclick="openQuickAdd('habits')">Check in</button>
+            </div>
+
+            <div class="bento-grid" id="bentoGrid"></div>
+
+            <div class="p-footer-bar">
+              <span>Local Room DB · <strong>0 pending sync</strong></span>
+              <button class="p-footer-pill" onclick="triggerBackup()">Backup →</button>
+            </div>
+          </div>
+
+          <div class="p-nav-handle-wrap">
+            <div class="p-nav-handle"></div>
+          </div>
+
+          <!-- SIMULATED MODULE SUBSCREEN -->
+          <div class="p-subscreen" id="pSubscreen">
+            <div class="p-status">
+              <span>9:41</span>
+              <div class="p-camera"></div>
+              <span>5G · 88%</span>
+            </div>
+            <div class="p-sub-head">
+              <button class="p-back-btn" onclick="closeSubscreen()">←</button>
+              <div>
+                <div style="font-weight:700;font-size:16px;line-height:1.2" id="subTitle">Module</div>
+                <div style="font-size:11.5px;color:var(--p-subtle)" id="subRoute">NavKey</div>
+              </div>
+            </div>
+            <div class="p-sub-body" id="subBody"></div>
+            <div class="p-nav-handle-wrap"><div class="p-nav-handle"></div></div>
+          </div>
+
+          <!-- SIMULATED BOTTOM SHEET (QUICK ADD / BIOMETRIC) -->
+          <div class="p-scrim" id="pScrim" onclick="if(event.target===this) closeSheet()">
+            <div class="p-sheet" id="pSheet">
+              <div class="p-sheet-handle"></div>
+              <div id="sheetContent"></div>
+            </div>
+          </div>
+
+          <div class="p-toast" id="pToast"></div>
+        </div>
+        <div class="phone-caption">
+          Interactive prototype · Tap any <strong>card</strong> to navigate, tap <strong>+</strong> to test live quick-entry, or turn on <strong>Privacy Shield</strong>.
+        </div>
+      </div>
+
+      <!-- RIGHT: LIVE ANDROID TRACE + ENGINEERING NOTES -->
+      <div class="right-panel">
+        <div class="trace-box">
+          <div class="trace-head">
+            <span class="trace-title">Live Android Architecture Trace</span>
+            <button class="trace-clear" onclick="clearTrace()">Clear</button>
+          </div>
+          <div class="trace-lines" id="traceLines"></div>
+        </div>
+
+        <div class="info-card">
+          <h2>Why this Main Screen design fits all 6 areas</h2>
+          <ul>
+            <li><strong>6 equal starting points (no cramped bottom tabs):</strong> With 6 distinct workflows, a bottom navigation bar gets overcrowded (Material 3 caps it at 3–5). A <strong>2-column Bento Hub</strong> puts all 6 front-and-center right in thumb reach.</li>
+            <li><strong>Summary + Quick-Add on every tile:</strong> Every tile serves two jobs at once — glance at live state (<code>4/6 today</code>, <code>16.8 km/L</code>, <code>14 PDFs</code>) or hit <strong>+</strong> to log in &lt; 3 seconds without even navigating away.</li>
+            <li><strong>Each module keeps its own identity:</strong> Distinct Material 3 tonal surfaces let your eye land on <em>Fuel</em> or <em>Recipes</em> instantly via muscle memory, while each full screen inside can have a totally tailored layout.</li>
+            <li><strong>Privacy built into the launcher:</strong> Toggling Privacy Shield blurs <strong>Funds</strong> &amp; <strong>Health</strong> summaries on the Hub and triggers Android's <code>BiometricPrompt</code> before opening them, while keeping Habits, Fuel, Movies, and Recipes frictionless.</li>
+          </ul>
+        </div>
+
+        <div class="info-card">
+          <h2>Engineering Contracts Behind This Screen</h2>
+          <p>How this UI stays fast, clean, and decoupled as we build out the 6 features:</p>
+          <table class="eng-table">
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Implementation Strategy</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hub Summary State</strong></td>
+                <td>Each feature exposes a <code>ModuleTileProvider</code> returning a tiny <code>Flow&lt;ModuleTileState&gt;</code> backed by indexed SQL aggregates (<code>COUNT</code>, <code>MAX</code>, latest row) — never loading full tables on app startup.</td>
+              </tr>
+              <tr>
+                <td><strong>Navigation 3</strong></td>
+                <td><code>MainHub</code> is the root <code>NavKey</code>. Each module registers its own <code>NavKey</code> (e.g. <code>FuelHome</code>, <code>HealthHome</code>) into <code>entryProvider</code> so feature UIs stay completely isolated.</td>
+              </tr>
+              <tr>
+                <td><strong>Quick-Add Sheets</strong></td>
+                <td>Each module owns a lightweight <code>ModalBottomSheet</code> composable that writes through its Repository to Room; the Hub tile updates automatically via reactive <code>StateFlow</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Privacy &amp; Biometrics</strong></td>
+                <td><code>ModuleSecurityPolicy</code> flag per tile (<code>NONE</code> vs <code>BIOMETRIC_REQUIRED</code>) stored in <code>UserPreferencesStore</code> (DataStore). Sensitive tiles respect the global blur toggle.</td>
+              </tr>
+              <tr>
+                <td><strong>Tile Order / Pinning</strong></td>
+                <td>Tile order and hidden/pinned preferences live in DataStore so the grid is reorderable without touching Room schemas.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- PROTOTYPE STATE (mirrors reactive Room Flows) ---
+    const state = {
+      theme: 'light',
+      layout: 'bento',
+      privacy: false,
+      searchOpen: false,
+      habits: [
+        { id: 1, name: 'Morning Workout', done: true },
+        { id: 2, name: 'Drink 8 glasses water', done: true },
+        { id: 3, name: 'Meditate 10 mins', done: true },
+        { id: 4, name: 'No late-night sugar', done: true },
+        { id: 5, name: 'Read 20 pages', done: false },
+        { id: 6, name: 'Evening walk', done: false }
+      ],
+      funds: {
+        totalLakhs: 18.42,
+        momPct: 2.4,
+        accounts: 5,
+        lastUpdated: '2d ago'
+      },
+      health: {
+        profiles: ['Me', 'Mom', 'Dad'],
+        pdfCount: 14,
+        lastReport: 'Blood Panel · 12d ago'
+      },
+      fuel: {
+        avgKmL: 16.8,
+        lastOdo: 42412,
+        tripSinceFill: 412,
+        fillCount: 28
+      },
+      movies: {
+        watched: 38,
+        avgRating: 4.2,
+        lastMovie: 'Dune: Part Two',
+        lastRating: 4.5,
+        watchlist: 11
+      },
+      recipes: {
+        count: 24,
+        quickCount: 6,
+        lastCooked: 'Garlic Tadka Dal'
+      }
+    };
+
+    const traceEl = document.getElementById('traceLines');
+
+    function logTrace(tag, msg) {
+      const t = new Date().toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const row = document.createElement('div');
+      row.className = 'trace-line';
+      row.innerHTML = `<span style="color:#64748b">${t}</span> <span class="trace-tag">[${tag}]</span> ${msg}`;
+      traceEl.prepend(row);
+    }
+
+    function clearTrace() {
+      traceEl.innerHTML = '';
+      logTrace('HUB', 'Trace cleared · Listening to 6 ModuleTileProvider Flows');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('pToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function setTheme(mode) {
+      state.theme = mode;
+      document.getElementById('phone').classList.toggle('dark', mode === 'dark');
+      document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+      document.getElementById('btnDark').classList.toggle('active', mode === 'dark');
+      logTrace('THEME', `MaterialTheme switched → <span class="trace-key">${mode === 'dark' ? 'DarkColorScheme' : 'LightColorScheme'}</span>`);
+    }
+
+    function setLayout(mode) {
+      state.layout = mode;
+      document.getElementById('bentoGrid').classList.toggle('compact-list', mode === 'compact');
+      document.getElementById('btnBento').classList.toggle('active', mode === 'bento');
+      document.getElementById('btnCompact').classList.toggle('active', mode === 'compact');
+      logTrace('PREFS', `DataStore hub_layout = <span class="trace-key">${mode}</span>`);
+    }
+
+    function togglePrivacy() {
+      state.privacy = !state.privacy;
+      const btn = document.getElementById('btnPrivacy');
+      btn.textContent = state.privacy ? 'Privacy Shield: On' : 'Privacy Shield: Off';
+      btn.classList.toggle('privacy-on', state.privacy);
+      document.getElementById('pPrivacyBtn').classList.toggle('active', state.privacy);
+      renderTiles();
+      logTrace('SECURITY', `privacyBlur=${state.privacy} · Sensitive modules (Funds, Health) ${state.privacy ? 'masked + BiometricPrompt armed' : 'unmasked'}`);
+      showToast(state.privacy ? 'Privacy Shield ON · Sensitive tiles blurred' : 'Privacy Shield OFF');
+    }
+
+    function toggleSearch() {
+      state.searchOpen = !state.searchOpen;
+      const wrap = document.getElementById('pSearchWrap');
+      wrap.classList.toggle('open', state.searchOpen);
+      document.getElementById('pSearchBtn').classList.toggle('active', state.searchOpen);
+      if (state.searchOpen) {
+        document.getElementById('pSearchInput').focus();
+        logTrace('SEARCH', 'Opened FTS5 universal filter across 6 modules');
+      } else {
+        document.getElementById('pSearchInput').value = '';
+        renderTiles();
+      }
+    }
+
+    function showSyncStatus() {
+      logTrace('WORKMGR', 'SyncWorker status: IDLE · Room dirty rows = 0 · Drive scope = drive.file');
+      showToast('All local data synced · Google Drive mirror ready');
+    }
+
+    function triggerBackup() {
+      logTrace('BACKUP', 'Exporting snapshot: onebyone.db + attachments/ → local .zip / Drive');
+      showToast('Snapshot ready (Room DB + 14 Health PDFs)');
+    }
+
+    function getTiles() {
+      const doneHabits = state.habits.filter(h => h.done).length;
+      const totalHabits = state.habits.length;
+      const dotsHtml = state.habits.map(h => `<span class="micro-dot ${h.done ? 'filled' : ''}"></span>`).join('');
+
+      return [
+        {
+          id: 'habits',
+          name: 'Habits',
+          icon: '✓',
+          keywords: 'habits routine daily time since bedsheets workout',
+          sensitive: false,
+          hero: `${doneHabits} / ${totalHabits}`,
+          sub: doneHabits === totalHabits ? 'All daily habits done!' : `${totalHabits - doneHabits} left today · 1 overdue`,
+          micro: `<div class="micro-dots">${dotsHtml}</div>`
+        },
+        {
+          id: 'funds',
+          name: 'Funds',
+          icon: '₹',
+          keywords: 'funds money finance sheets net worth sip portfolio',
+          sensitive: true,
+          hero: `₹${state.funds.totalLakhs.toFixed(2)}L`,
+          sub: `+${state.funds.momPct}% MoM · ${state.funds.accounts} buckets`,
+          micro: `<svg class="micro-spark" viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M2 20 L24 17 L46 18 L68 12 L92 9 L118 4" fill="none" stroke="var(--t-funds-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        },
+        {
+          id: 'health',
+          name: 'Health',
+          icon: '♥',
+          keywords: 'health pdf reports blood family mom dad medical lab',
+          sensitive: true,
+          hero: `${state.health.pdfCount} PDFs`,
+          sub: state.health.lastReport,
+          micro: `<div class="micro-chips">${state.health.profiles.map(p => `<span class="micro-chip">${p}</span>`).join('')}</div>`
+        },
+        {
+          id: 'fuel',
+          name: 'Car & Fuel',
+          icon: '⛽',
+          keywords: 'car fuel mileage petrol odometer service km',
+          sensitive: false,
+          hero: `${state.fuel.avgKmL.toFixed(1)} km/L`,
+          sub: `${state.fuel.tripSinceFill} km since fill · ${state.fuel.lastOdo.toLocaleString()} km`,
+          micro: `<svg class="micro-spark" viewBox="0 0 120 24" preserveAspectRatio="none"><path d="M2 14 L25 11 L50 15 L74 8 L96 10 L118 6" fill="none" stroke="var(--t-fuel-accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        },
+        {
+          id: 'movies',
+          name: 'Movies',
+          icon: '★',
+          keywords: 'movies films review watchlist rating cinema',
+          sensitive: false,
+          hero: `${state.movies.watched} films`,
+          sub: `${state.movies.avgRating.toFixed(1)}★ avg · ${state.movies.lastMovie}`,
+          micro: `<div class="micro-chips"><span class="micro-chip">★ ${state.movies.lastRating}</span><span class="micro-chip">${state.movies.watchlist} watchlist</span></div>`
+        },
+        {
+          id: 'recipes',
+          name: 'Recipes',
+          icon: '🍳',
+          keywords: 'recipes cooking food word docs dal dinner',
+          sensitive: false,
+          hero: `${state.recipes.count} dishes`,
+          sub: `Last: ${state.recipes.lastCooked}`,
+          micro: `<div class="micro-chips"><span class="micro-chip">${state.recipes.quickCount} quick</span><span class="micro-chip">Cook Mode</span></div>`
+        }
+      ];
+    }
+
+    function renderTiles() {
+      const q = (document.getElementById('pSearchInput').value || '').trim().toLowerCase();
+      const tiles = getTiles().filter(t => !q || t.name.toLowerCase().includes(q) || t.keywords.includes(q) || t.sub.toLowerCase().includes(q));
+
+      // Update pulse strip
+      const remaining = state.habits.filter(h => !h.done).length;
+      document.getElementById('pPulseText').innerHTML = remaining === 0
+        ? `<strong>All clear today!</strong> 6/6 habits done · <em>Bedsheets</em> due`
+        : `<strong>Today:</strong> ${remaining} habit${remaining > 1 ? 's' : ''} left · <em>Bedsheets</em> 16d ago`;
+
+      const grid = document.getElementById('bentoGrid');
+      if (!tiles.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:var(--p-subtle);font-size:13px;">No modules match "${q}"</div>`;
+        return;
+      }
+
+      grid.innerHTML = tiles.map(t => {
+        const blurClass = (state.privacy && t.sensitive) ? 'blurred' : '';
+        const lockIcon = t.sensitive ? `<span class="mod-lock-tag">🔒</span>` : '';
+        return `
+          <div class="mod-tile mod-${t.id}" onclick="handleTileClick('${t.id}', ${t.sensitive})">
+            <div class="mod-head">
+              <div class="mod-badge">
+                <span class="mod-icon">${t.icon}</span>
+                <span>${t.name}</span>
+              </div>
+              <button class="mod-plus" title="Quick add to ${t.name}" onclick="event.stopPropagation(); openQuickAdd('${t.id}')">+</button>
+            </div>
+            <div class="mod-metric-area">
+              <div class="mod-hero ${blurClass}">${t.hero}</div>
+              <div class="mod-sub ${blurClass}">${t.sub}${lockIcon}</div>
+            </div>
+            ${t.micro}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- NAVIGATION & BIOMETRIC SIMULATION ---
+    function handleTileClick(id, sensitive) {
+      if (state.privacy && sensitive) {
+        logTrace('BIOMETRIC', `BiometricPrompt triggered before navigating to <span class="trace-key">${id.toUpperCase()}</span>`);
+        openSheet(`
+          <h3>Unlock ${id === 'funds' ? 'Funds' : 'Health Vault'}</h3>
+          <p class="p-sheet-sub">Protected by Android BiometricPrompt (Class 3 strong biometrics / device credential).</p>
+          <div style="text-align:center;padding:18px 0 20px;">
+            <div style="width:56px;height:56px;border-radius:50%;background:var(--p-accent-bg);color:var(--p-accent);display:inline-flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:8px;">🔒</div>
+            <div style="font-size:13px;color:var(--p-muted);">Touch fingerprint sensor to continue</div>
+          </div>
+          <button class="p-primary-btn" onclick="closeSheet(); openSubscreen('${id}')">Simulate Fingerprint Unlock</button>
+        `);
+        return;
+      }
+      openSubscreen(id);
+    }
+
+    function openSubscreen(id) {
+      const meta = {
+        habits: {
+          title: 'Habits & Time Since',
+          route: 'NavKey: HabitsHome',
+          cards: [
+            ['Today’s Check-ins', `${state.habits.filter(h=>h.done).length} of ${state.habits.length} completed · Strength avg 84%`],
+            ['Time-Since Maintenance', 'Change bedsheets (16d / 14d target) · Water plants (6d / 10d)'],
+            ['Dedicated View Plan', 'Inline 5-day backfill matrix, GitHub heatmaps, and swipe-to-skip without breaking streaks.']
+          ]
+        },
+        funds: {
+          title: 'Funds Cockpit',
+          route: 'NavKey: FundsHome (FLAG_SECURE)',
+          cards: [
+            ['Total Portfolio Snapshot', `₹${state.funds.totalLakhs.toFixed(2)}L across ${state.funds.accounts} buckets (+${state.funds.momPct}% MoM)`],
+            ['Engineering Note', 'Stored in scaled Long minor units (paise) — zero floating-point drift.'],
+            ['Dedicated View Plan', 'Trend area chart, allocation breakdown, quick pre-filled monthly snapshot sheet.']
+          ]
+        },
+        health: {
+          title: 'Family Health Vault',
+          route: 'NavKey: HealthHome (FLAG_SECURE)',
+          cards: [
+            ['Profiles', state.health.profiles.join(' · ') + ' (top filter chips switch entire dossier)'],
+            ['PDF Report Store', `${state.health.pdfCount} reports copied via SAF into filesDir/attachments/health/ + Drive mirror`],
+            ['Dedicated View Plan', 'In-app AndroidX PDF viewer, 1-tap FileProvider share at clinics, biomarker trend lines with normal bands.']
+          ]
+        },
+        fuel: {
+          title: 'Car Fuel & Mileage',
+          route: 'NavKey: FuelHome',
+          cards: [
+            ['Running Efficiency', `${state.fuel.avgKmL.toFixed(1)} km/L lifetime avg across ${state.fuel.fillCount} fill-ups`],
+            ['Latest Odometer', `${state.fuel.lastOdo.toLocaleString()} km (${state.fuel.tripSinceFill} km since last fill)`],
+            ['Dedicated View Plan', 'Mileage sparkline, cost-per-km stats, and maintenance interval strip (oil, tires, insurance).']
+          ]
+        },
+        movies: {
+          title: 'Movies + Reviews',
+          route: 'NavKey: MoviesHome',
+          cards: [
+            ['Watch Diary', `${state.movies.watched} watched (${state.movies.avgRating.toFixed(1)}★ avg) · ${state.movies.watchlist} on watchlist`],
+            ['Latest Entry', `${state.movies.lastMovie} — ${state.movies.lastRating}★`],
+            ['Dedicated View Plan', 'Poster grid, quick star-dial & vibe tags, FTS search, and Year-in-Movies summary shelf.']
+          ]
+        },
+        recipes: {
+          title: 'Recipes Cookbook',
+          route: 'NavKey: RecipesHome',
+          cards: [
+            ['Structured Collection', `${state.recipes.count} recipes migrated from Word docs (${state.recipes.quickCount} under 20 min)`],
+            ['Last Cooked', `${state.recipes.lastCooked}`],
+            ['Dedicated View Plan', 'Structured Ingredient + Step tables enabling 1×/2× scaling, keep-screen-awake Cook Mode & inline timers.']
+          ]
+        }
+      }[id];
+
+      document.getElementById('subTitle').textContent = meta.title;
+      document.getElementById('subRoute').textContent = meta.route;
+      document.getElementById('subBody').innerHTML = meta.cards.map(([h, b]) => `
+        <div class="p-sub-card">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">${h}</div>
+          <div style="font-size:12.5px;color:var(--p-muted);">${b}</div>
+        </div>
+      `).join('') + `<button class="p-primary-btn" style="margin-top:6px" onclick="closeSubscreen(); openQuickAdd('${id}')">+ Open Quick Input for ${meta.title.split(' ')[0]}</button>`;
+
+      document.getElementById('pSubscreen').classList.add('open');
+      logTrace('NAV3', `backStack.add(<span class="trace-key">${meta.route.replace('NavKey: ', '')}</span>)`);
+    }
+
+    function closeSubscreen() {
+      document.getElementById('pSubscreen').classList.remove('open');
+      logTrace('NAV3', 'backStack.removeLastOrNull() → returned to <span class="trace-key">MainHub</span>');
+    }
+
+    // --- QUICK-ADD BOTTOM SHEETS ---
+    function openSheet(html) {
+      document.getElementById('sheetContent').innerHTML = html;
+      document.getElementById('pScrim').classList.add('open');
+    }
+
+    function closeSheet() {
+      document.getElementById('pScrim').classList.remove('open');
+    }
+
+    function openQuickAdd(id) {
+      logTrace('SHEET', `Opened ModalBottomSheet quick-input for <span class="trace-key">${id}</span>`);
+
+      if (id === 'habits') {
+        renderHabitSheet();
+      } else if (id === 'fuel') {
+        const nextOdo = state.fuel.lastOdo + 420;
+        openSheet(`
+          <h3>Quick Fuel Log</h3>
+          <p class="p-sheet-sub">Last odometer: ${state.fuel.lastOdo.toLocaleString()} km · Instant km/L calculation.</p>
+          <div class="p-field"><label>Odometer (km)</label><input id="fOdo" type="number" value="${nextOdo}" oninput="updateFuelCalc()" /></div>
+          <div class="p-field-row">
+            <div class="p-field"><label>Liters</label><input id="fLiters" type="number" step="0.1" value="24.5" oninput="updateFuelCalc()" /></div>
+            <div class="p-field"><label>Total Cost (₹)</label><input id="fCost" type="number" value="2520" oninput="updateFuelCalc()" /></div>
+          </div>
+          <div class="p-calc-preview" id="fCalc"></div>
+          <button class="p-primary-btn" onclick="saveFuel()">Save Fill-Up to Room</button>
+        `);
+        updateFuelCalc();
+      } else if (id === 'funds') {
+        openSheet(`
+          <h3>Quick Funds Entry</h3>
+          <p class="p-sheet-sub">Current total: ₹${state.funds.totalLakhs.toFixed(2)}L · Stored as scaled Long minor units.</p>
+          <div class="p-field"><label>Bucket</label><select id="fnBucket"><option>Index Mutual Funds</option><option>Liquid / Savings</option><option>Emergency FD</option></select></div>
+          <div class="p-field"><label>Deposit / Delta (₹ in thousands)</label><input id="fnDelta" type="number" value="25" /></div>
+          <button class="p-primary-btn" onclick="saveFunds()">Save Entry to Room</button>
+        `);
+      } else if (id === 'health') {
+        openSheet(`
+          <h3>Add Health Report / PDF</h3>
+          <p class="p-sheet-sub">Copies PDF via Android SAF into private app vault + queues Drive upload.</p>
+          <div class="p-field"><label>Person</label><select id="hlPerson">${state.health.profiles.map(p=>`<option>${p}</option>`).join('')}</select></div>
+          <div class="p-field"><label>Report Title</label><input id="hlTitle" type="text" value="Annual Lipid Profile.pdf" /></div>
+          <button class="p-primary-btn" onclick="saveHealth()">Attach PDF &amp; Save</button>
+        `);
+      } else if (id === 'movies') {
+        openSheet(`
+          <h3>Log a Movie</h3>
+          <p class="p-sheet-sub">Fast watch diary entry (optional TMDB poster cache).</p>
+          <div class="p-field"><label>Title</label><input id="mvTitle" type="text" value="Interstellar" /></div>
+          <div class="p-field-row">
+            <div class="p-field"><label>Rating (1–5)</label><input id="mvRating" type="number" step="0.5" min="0.5" max="5" value="5" /></div>
+            <div class="p-field"><label>Vibe Tag</label><select><option>Rewatchable</option><option>Theater</option><option>Mind-bending</option></select></div>
+          </div>
+          <button class="p-primary-btn" onclick="saveMovie()">Save Review</button>
+        `);
+      } else if (id === 'recipes') {
+        openSheet(`
+          <h3>Quick Capture Recipe</h3>
+          <p class="p-sheet-sub">Creates structured Recipe + Ingredient + Step rows.</p>
+          <div class="p-field"><label>Dish Name</label><input id="rcTitle" type="text" value="Paneer Bhurji" /></div>
+          <div class="p-field"><label>Prep + Cook Time (mins)</label><input id="rcTime" type="number" value="18" /></div>
+          <button class="p-primary-btn" onclick="saveRecipe()">Save to Cookbook</button>
+        `);
+      }
+    }
+
+    function renderHabitSheet() {
+      const rows = state.habits.map(h => `
+        <div class="p-check-row" onclick="toggleHabit(${h.id})">
+          <span style="font-size:13.5px;font-weight:500;${h.done ? 'text-decoration:line-through;color:var(--p-subtle)' : ''}">${h.name}</span>
+          <span class="p-check-box ${h.done ? 'done' : ''}">${h.done ? '✓' : ''}</span>
+        </div>
+      `).join('');
+      openSheet(`
+        <h3>Today’s Habits</h3>
+        <p class="p-sheet-sub">Tap to check off — Hub tile updates reactively via Room Flow.</p>
+        ${rows}
+        <button class="p-primary-btn" style="margin-top:6px" onclick="closeSheet()">Done</button>
+      `);
+    }
+
+    function toggleHabit(id) {
+      const h = state.habits.find(x => x.id === id);
+      h.done = !h.done;
+      renderHabitSheet();
+      renderTiles();
+      logTrace('ROOM', `HabitDao.upsertLog("${h.name}", done=${h.done}) → Hub Flow emitted`);
+    }
+
+    function updateFuelCalc() {
+      const odo = Number(document.getElementById('fOdo').value) || 0;
+      const liters = Number(document.getElementById('fLiters').value) || 0;
+      const cost = Number(document.getElementById('fCost').value) || 0;
+      const trip = odo - state.fuel.lastOdo;
+      const el = document.getElementById('fCalc');
+      if (trip > 0 && liters > 0) {
+        const kml = (trip / liters).toFixed(1);
+        const ppl = (cost / liters).toFixed(1);
+        el.textContent = `Trip: ${trip} km · Efficiency: ${kml} km/L · ₹${ppl}/L`;
+      } else {
+        el.textContent = 'Enter an odometer reading higher than ' + state.fuel.lastOdo;
+      }
+    }
+
+    function saveFuel() {
+      const odo = Number(document.getElementById('fOdo').value);
+      const liters = Number(document.getElementById('fLiters').value);
+      const trip = odo - state.fuel.lastOdo;
+      if (trip > 0 && liters > 0) {
+        const kml = trip / liters;
+        state.fuel.avgKmL = (state.fuel.avgKmL * state.fuel.fillCount + kml) / (state.fuel.fillCount + 1);
+        state.fuel.lastOdo = odo;
+        state.fuel.tripSinceFill = 0;
+        state.fuel.fillCount += 1;
+        renderTiles();
+        closeSheet();
+        logTrace('ROOM', `FuelDao.insert(odo=${odo}, L=${liters}, kmL=${kml.toFixed(1)}) → needsSync=1`);
+        showToast(`Logged ${kml.toFixed(1)} km/L · Hub tile updated`);
+      }
+    }
+
+    function saveFunds() {
+      const deltaK = Number(document.getElementById('fnDelta').value) || 0;
+      state.funds.totalLakhs = +(state.funds.totalLakhs + deltaK / 100).toFixed(2);
+      renderTiles();
+      closeSheet();
+      logTrace('ROOM', `FundsDao.insert(deltaMinorUnits=${deltaK * 100000}) → needsSync=1`);
+      showToast(`Funds updated to ₹${state.funds.totalLakhs.toFixed(2)}L`);
+    }
+
+    function saveHealth() {
+      const person = document.getElementById('hlPerson').value;
+      const title = document.getElementById('hlTitle').value.trim() || 'Lab Report.pdf';
+      state.health.pdfCount += 1;
+      state.health.lastReport = `${person}: ${title.replace('.pdf','')} · Just now`;
+      renderTiles();
+      closeSheet();
+      logTrace('ATTACH', `Copied SAF URI → filesDir/attachments/health/uuid.pdf · sha256 queued for Drive`);
+      showToast(`Saved ${title} under ${person}`);
+    }
+
+    function saveMovie() {
+      const title = document.getElementById('mvTitle').value.trim() || 'Untitled';
+      const rating = Math.min(5, Math.max(0.5, Number(document.getElementById('mvRating').value) || 4));
+      state.movies.avgRating = (state.movies.avgRating * state.movies.watched + rating) / (state.movies.watched + 1);
+      state.movies.watched += 1;
+      state.movies.lastMovie = title;
+      state.movies.lastRating = rating;
+      renderTiles();
+      closeSheet();
+      logTrace('ROOM', `MovieDao.insert("${title}", rating=${rating}) → FTS5 index updated`);
+      showToast(`Logged "${title}" (${rating}★)`);
+    }
+
+    function saveRecipe() {
+      const title = document.getElementById('rcTitle').value.trim() || 'New Dish';
+      const mins = Number(document.getElementById('rcTime').value) || 25;
+      state.recipes.count += 1;
+      if (mins <= 20) state.recipes.quickCount += 1;
+      state.recipes.lastCooked = title;
+      renderTiles();
+      closeSheet();
+      logTrace('ROOM', `RecipeDao.insert("${title}", mins=${mins}) → FTS5 index updated`);
+      showToast(`Added "${title}" to Cookbook`);
+    }
+
+    // Boot
+    renderTiles();
+    logTrace('BOOT', 'MainHub mounted · Collecting 6 reactive ModuleTileProvider Flows');
+  </script>
+</body>
+</html>
